@@ -1,0 +1,3862 @@
+<!DOCTYPE html>
+<html lang="sv" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linjära &amp; Exponentiella funktioner · Matematik 1a</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root,
+    [data-theme="light"] {
+      --bg-app: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f8fafc;
+      --bg-input: #ffffff;
+      --border-subtle: #cbd5e1;
+      --border-strong: #94a3b8;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent-primary: #0284c7;
+      --accent-primary-bg: rgba(2, 132, 199, 0.1);
+      --accent-primary-border: rgba(2, 132, 199, 0.45);
+      --accent-emerald: #059669;
+      --accent-emerald-bg: rgba(5, 150, 105, 0.1);
+      --accent-rose: #e11d48;
+      --accent-rose-bg: rgba(225, 29, 72, 0.09);
+      --accent-amber: #d97706;
+      --accent-amber-bg: rgba(217, 119, 6, 0.12);
+      --grid-bg: #ffffff;
+      --grid-major: #cbd5e1;
+      --grid-axis: #334155;
+      --grid-text: #1e293b;
+      --curve-f: #0284c7;
+      --curve-g: #d97706;
+      --guide-line: #0284c7;
+      --guide-pill: #0284c7;
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #0b1120;
+      --bg-surface: #111827;
+      --bg-elevated: #1e293b;
+      --bg-input: #0f172a;
+      --border-subtle: #334155;
+      --border-strong: #475569;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-primary: #38bdf8;
+      --accent-primary-bg: rgba(56, 189, 248, 0.14);
+      --accent-primary-border: rgba(56, 189, 248, 0.45);
+      --accent-emerald: #34d399;
+      --accent-emerald-bg: rgba(52, 211, 153, 0.14);
+      --accent-rose: #fb7185;
+      --accent-rose-bg: rgba(251, 113, 133, 0.14);
+      --accent-amber: #fbbf24;
+      --accent-amber-bg: rgba(251, 191, 36, 0.14);
+      --grid-bg: #0f172a;
+      --grid-major: #334155;
+      --grid-axis: #94a3b8;
+      --grid-text: #cbd5e1;
+      --curve-f: #38bdf8;
+      --curve-g: #fbbf24;
+      --guide-line: #38bdf8;
+      --guide-pill: #0284c7;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .elevated-card {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .math-input {
+      background-color: var(--bg-input);
+      border: 2px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: 'JetBrains Mono', monospace;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .math-input:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px var(--accent-primary-bg);
+    }
+
+    .math-editor {
+      background-color: var(--bg-input);
+      border: 2px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: 'JetBrains Mono', monospace;
+      min-height: 42px;
+      line-height: 1.4;
+      cursor: text;
+      white-space: pre-wrap;
+      word-break: break-word;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .math-editor:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px var(--accent-primary-bg);
+    }
+
+    .math-editor[data-disabled="true"] {
+      opacity: 0.72;
+      pointer-events: none;
+    }
+
+    .math-editor sup {
+      font-size: 0.74em;
+      vertical-align: super;
+      line-height: 0;
+      color: var(--accent-primary);
+      font-weight: 700;
+      padding: 0 1px;
+    }
+
+    .btn-neutral {
+      background-color: var(--bg-elevated);
+      border: 1.5px solid var(--border-strong);
+      color: var(--text-primary);
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .btn-neutral:hover:not(:disabled) {
+      border-color: var(--accent-primary);
+      transform: translateY(-1px);
+    }
+    .btn-neutral-selected {
+      background-color: var(--accent-primary-bg);
+      border: 1.5px solid var(--accent-primary);
+      color: var(--text-primary);
+    }
+
+    .guide-handle {
+      cursor: grab;
+      touch-action: none;
+    }
+    .guide-handle:active {
+      cursor: grabbing;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in {
+      animation: fadeSlide 0.18s ease-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-sky-500/30">
+
+  <!-- TOP HEADER (COMPACT FOR CHROMEBOOK) -->
+  <header class="surface-card border-x-0 border-t-0 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-3 sm:px-4 py-1.5 flex flex-wrap items-center justify-between gap-2 relative">
+      <div class="flex items-center gap-2">
+        <div class="px-2 h-7 rounded-lg flex items-center justify-center font-bold text-xs mono elevated-card shrink-0"
+             style="color: var(--accent-primary); border-color: var(--accent-primary-border);">
+          kx+m / C·a<sup>x</sup>
+        </div>
+        <h1 class="text-sm sm:text-base font-bold leading-tight tracking-tight">
+          Linjära &amp; Exponentiella funktioner — Matematik 1a
+        </h1>
+      </div>
+
+      <!-- HEADER ACTION BUTTONS (POSITIONSSYSTEMET REMOVED FROM HEADER) -->
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <button id="toggleCalcBtn" type="button"
+                onclick="toggleDropdown('calc')"
+                class="px-2.5 py-1 rounded-lg text-xs font-medium elevated-card hover:opacity-90 flex items-center gap-1.5 transition">
+          <span>🧮</span>
+          <span>Miniräknare</span>
+          <span id="calcArrow" class="text-[10px] opacity-75">▼</span>
+        </button>
+
+        <button id="toggleGuideBtn" type="button"
+                onclick="toggleDropdown('guide')"
+                class="px-2.5 py-1 rounded-lg text-xs font-medium elevated-card hover:opacity-90 flex items-center gap-1.5 transition">
+          <span>📘</span>
+          <span>Formel-guide</span>
+          <span id="guideArrow" class="text-[10px] opacity-75">▼</span>
+        </button>
+
+        <button id="themeToggleBtn" type="button"
+                onclick="toggleTheme()"
+                title="Växla mellan ljust och mörkt läge"
+                class="px-2.5 py-1 rounded-lg text-xs font-medium elevated-card hover:opacity-90 flex items-center gap-1.5 transition">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel" class="hidden md:inline">Mörkt läge</span>
+        </button>
+      </div>
+
+      <!-- FLOATING OVERLAY 1: SIDE-BY-SIDE FORMULA GUIDE -->
+      <div id="guideDropdown"
+           class="hidden absolute left-4 right-4 top-full mt-1.5 z-50 surface-card rounded-2xl p-4 shadow-2xl animate-in"
+           style="border-color: var(--border-strong);">
+        <div class="flex items-center justify-between mb-2.5 pb-1.5 border-b" style="border-color: var(--border-subtle);">
+          <div class="flex items-center gap-2">
+            <span class="text-base">📘</span>
+            <span class="text-xs sm:text-sm font-bold uppercase tracking-wider" style="color: var(--accent-primary);">
+              Formel-guide: Linjär vs. Exponentiell funktion (Ma 1a)
+            </span>
+          </div>
+          <button type="button" onclick="toggleDropdown('guide')"
+                  class="text-xs font-semibold px-2.5 py-1 rounded-lg elevated-card hover:opacity-80"
+                  style="color: var(--text-secondary);">Stäng ✕</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+          <!-- CARD 1: LINJÄR FUNKTION -->
+          <div class="rounded-xl p-3.5 elevated-card space-y-2" style="border-left: 4px solid var(--accent-amber);">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <span class="font-bold text-sm" style="color: var(--accent-amber);">
+                1. Linjär funktion: <span class="mono">f(x) = kx + m</span>
+              </span>
+              <span class="mono text-[11px] px-2 py-0.5 rounded font-bold"
+                    style="background-color: var(--accent-amber-bg); color: var(--accent-amber);">
+                Konstant differens (+ / −)
+              </span>
+            </div>
+
+            <ul class="space-y-1" style="color: var(--text-secondary);">
+              <li><strong style="color: var(--text-primary);">Startvärde (<span class="mono">m</span>):</strong> Värdet då <span class="mono">x = 0</span> (skärning med <span class="mono">y</span>-axeln).</li>
+              <li><strong style="color: var(--text-primary);">Lutning / förändring (<span class="mono">k</span>):</strong> När <span class="mono">x</span> ökar med 1 steg är <strong>differensen mellan <span class="mono">y</span>-värdena konstant</strong>.</li>
+              <li><strong style="color: var(--text-primary);">Beräkna <span class="mono">k</span>:</strong> <span class="mono font-bold">k = (y<sub>2</sub> − y<sub>1</sub>) / (x<sub>2</sub> − x<sub>1</sub>)</span></li>
+              <li><strong style="color: var(--text-primary);">Graf &amp; Tabell:</strong> En <strong>rät linje</strong> i koordinatsystemet och <strong>konstant differens</strong> i tabellen.</li>
+            </ul>
+          </div>
+
+          <!-- CARD 2: EXPONENTIALFUNKTION -->
+          <div class="rounded-xl p-3.5 elevated-card space-y-2" style="border-left: 4px solid var(--accent-primary);">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <span class="font-bold text-sm" style="color: var(--accent-primary);">
+                2. Exponentialfunktion: <span class="mono">f(x) = C · a<sup>x</sup></span>
+              </span>
+              <span class="mono text-[11px] px-2 py-0.5 rounded font-bold"
+                    style="background-color: var(--accent-primary-bg); color: var(--accent-primary);">
+                Konstant förändringsfaktor (·)
+              </span>
+            </div>
+
+            <ul class="space-y-1" style="color: var(--text-secondary);">
+              <li><strong style="color: var(--text-primary);">Startvärde (<span class="mono">C</span>):</strong> Värdet då <span class="mono">x = 0</span> (skärning med <span class="mono">y</span>-axeln).</li>
+              <li><strong style="color: var(--text-primary);">Förändringsfaktor (<span class="mono">a</span>):</strong> Differensen mellan <span class="mono">y</span>-värden är <strong>inte konstant</strong>; <span class="mono">y</span> multipliceras med samma tal <span class="mono">a</span> varje steg.</li>
+              <li><strong style="color: var(--text-primary);">Från procent:</strong> Utgå från <span class="mono">100 % = 1</span>:<br/>
+                Ökning <span class="mono">p %</span>: <span class="mono font-bold" style="color: var(--accent-emerald);">a = 1 + p/100</span> &nbsp;|&nbsp;
+                Minskning <span class="mono">p %</span>: <span class="mono font-bold" style="color: var(--accent-rose);">a = 1 − p/100</span>
+              </li>
+              <li><strong style="color: var(--text-primary);">Hitta <span class="mono">a</span> från tabell/graf:</strong><br/>
+                • 1 steg i <span class="mono">x</span>: <span class="mono font-bold">a = y<sub>1</sub> / y<sub>0</sub></span> &nbsp;|&nbsp;
+                • 2 steg i <span class="mono">x</span>: <span class="mono font-bold">a = √(y<sub>2</sub> / y<sub>0</sub>)</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- FLOATING OVERLAY 2: LEFT-ANCHORED COMPACT CALCULATOR (NO PLACEHOLDER) -->
+      <div id="calcDropdown"
+           class="hidden absolute left-4 top-full mt-1.5 z-50 w-[calc(100vw-2rem)] max-w-xs surface-card rounded-2xl p-3.5 shadow-2xl animate-in"
+           style="border-color: var(--border-strong);">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent-primary);">
+            Miniräknare
+          </span>
+          <button type="button" onclick="toggleDropdown('calc')" class="text-xs hover:underline" style="color: var(--text-muted);">Stäng ✕</button>
+        </div>
+
+        <div class="relative mb-1.5">
+          <input id="calcInput"
+                 type="text"
+                 inputmode="text"
+                 autocomplete="off"
+                 spellcheck="false"
+                 onkeydown="handleCalcInputKeyDown(event)"
+                 class="w-full mono text-base font-semibold px-3 py-1.5 rounded-xl border-2 focus:outline-none"
+                 style="background-color: var(--bg-input); border-color: var(--accent-primary-border); color: var(--text-primary);" />
+        </div>
+
+        <div class="flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl mb-2"
+             style="background-color: var(--bg-elevated); border: 1px solid var(--border-subtle);">
+          <button type="button" onclick="calcInsertAns()" title="Infoga senaste svaret"
+                  class="text-[11px] mono font-bold px-2 py-0.5 rounded elevated-card hover:opacity-80"
+                  style="color: var(--accent-emerald);">
+            Ans
+          </button>
+          <div id="calcResultDisplay" class="mono text-lg font-bold text-right truncate" style="color: var(--accent-primary);">
+            = 0
+          </div>
+        </div>
+
+        <div id="calcHistoryBar" class="hidden flex items-center gap-1.5 overflow-x-auto pb-1.5 mb-1.5 text-[11px] mono"></div>
+
+        <div class="grid grid-cols-5 gap-1.5 mono text-sm font-semibold">
+          <button type="button" onclick="calcInsertText('7')" class="py-1.5 rounded-lg elevated-card hover:opacity-80">7</button>
+          <button type="button" onclick="calcInsertText('8')" class="py-1.5 rounded-lg elevated-card hover:opacity-80">8</button>
+          <button type="button" onclick="calcInsertText('9')" class="py-1.5 rounded-lg elevated-card hover:opacity-80">9</button>
+          <button type="button" onclick="calcBackspace()" title="Sudda" class="py-1.5 rounded-lg elevated-card hover:opacity-80">⌫</button>
+          <button type="button" onclick="calcClear()" title="Rensa allt" class="py-1.5 rounded-lg font-bold"
+                  style="background-color: var(--accent-rose-bg); color: var(--accent-rose);">C</button>
+
+          <button type="button" onclick="calcInsertText('4')" class="py-1.5 rounded-lg elevated-card hover:opacity-80">4</button>
+          <button type="button" onclick="calcInsertText('5')" class="py-1.5 rounded-lg elevated-card hover:opacity-80">5</button>
+          <button type="button" onclick="calcInsertText('6')" class="py-1.5 rounded-lg elevated-card hover:opacity-80">6</button>
+          <button type="button" onclick="calcInsertText(' * ')" class="py-1.5 rounded-lg elevated-card hover:opacity-80">×</button>
+          <button type="button" onclick="calcInsertText(' / ')" class="py-1.5 rounded-lg elevated-card hover:opacity-80">÷</button>
+
+          <button type="button" onclick="calcInsertText('1')" class="py-1.5 rounded-lg elevated-card hover:opacity-80">1</button>
+          <button type="button" onclick="calcInsertText('2')" class="py-1.5 rounded-lg elevated-card hover:opacity-80">2</button>
+          <button type="button" onclick="calcInsertText('3')" class="py-1.5 rounded-lg elevated-card hover:opacity-80">3</button>
+          <button type="button" onclick="calcInsertText(' + ')" class="py-1.5 rounded-lg elevated-card hover:opacity-80">+</button>
+          <button type="button" onclick="calcInsertText(' - ')" class="py-1.5 rounded-lg elevated-card hover:opacity-80">−</button>
+
+          <button type="button" onclick="calcInsertText('0')" class="py-1.5 rounded-lg elevated-card hover:opacity-80">0</button>
+          <button type="button" onclick="calcInsertText(',')" class="py-1.5 rounded-lg elevated-card hover:opacity-80">,</button>
+          <button type="button" onclick="calcInsertText('^')" title="Upphöjt till (^)" class="py-1.5 rounded-lg font-bold"
+                  style="background-color: var(--accent-primary-bg); border: 1px solid var(--accent-primary-border); color: var(--accent-primary);">^</button>
+          <button type="button" onclick="calcInsertText('sqrt(')" title="Kvadratrot" class="py-1.5 rounded-lg elevated-card hover:opacity-80">√(</button>
+          <button type="button" onclick="calcInsertText(')')" class="py-1.5 rounded-lg elevated-card hover:opacity-80">)</button>
+        </div>
+
+        <button type="button" onclick="calcEvaluate()"
+                class="w-full mt-2 py-1.5 rounded-xl mono text-sm font-bold text-white bg-sky-600 hover:bg-sky-500 transition">
+          Beräkna (=)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- COMPACT 4-PHASE NAVIGATION PILL BAR -->
+  <nav class="max-w-6xl w-full mx-auto px-3 sm:px-4 pt-2 pb-1">
+    <div id="phaseTabs" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+      <!-- Rendered by JS -->
+    </div>
+  </nav>
+
+  <!-- MAIN WORKSPACE (COMPACT FOR CHROMEBOOK) -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-1.5 flex flex-col">
+    <div id="workspace" class="surface-card rounded-2xl p-3.5 sm:p-4 flex-1 flex flex-col justify-between shadow-sm">
+      <!-- Rendered by JS -->
+    </div>
+  </main>
+
+  <!-- POSITIONSSYSTEMET & AVRUNDNING MODAL (OPENED VIA INLINE ROUNDING HELPER) -->
+  <div id="positionModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4"
+       onclick="if(event.target === this) closePositionModal()">
+    <div class="surface-card rounded-2xl p-5 max-w-xl w-full shadow-2xl animate-in space-y-3.5"
+         style="border-color: var(--border-strong);">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">📊</span>
+          <h2 class="text-base sm:text-lg font-bold">Positionssystemet &amp; Avrundning</h2>
+        </div>
+        <button type="button" onclick="closePositionModal()" class="text-xs px-2.5 py-1 rounded-lg elevated-card hover:opacity-80">Stäng ✕</button>
+      </div>
+
+      <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
+        Titta alltid på <strong>siffran direkt till höger</strong> om den position du ska avrunda till:
+        <br>• Siffra <strong>0, 1, 2, 3, 4</strong> → avrunda <strong>nedåt</strong> (behåll siffran).
+        <br>• Siffra <strong>5, 6, 7, 8, 9</strong> → avrunda <strong>uppåt</strong> (höj med 1).
+      </p>
+
+      <div class="overflow-x-auto rounded-xl elevated-card p-3">
+        <table class="w-full text-center border-collapse mono text-xs sm:text-sm">
+          <thead>
+            <tr style="color: var(--text-muted);">
+              <th class="pb-1.5 px-1.5 font-semibold">Hundratal</th>
+              <th class="pb-1.5 px-1.5 font-semibold">Tiotal</th>
+              <th class="pb-1.5 px-1.5 font-bold" style="color: var(--accent-emerald);">Ental<br><span class="text-[10px] font-normal">(heltal)</span></th>
+              <th class="pb-1.5 px-1 font-bold">,</th>
+              <th class="pb-1.5 px-1.5 font-bold" style="color: var(--accent-primary);">Tiondelar<br><span class="text-[10px] font-normal">(1:a dec.)</span></th>
+              <th class="pb-1.5 px-1.5 font-bold" style="color: var(--accent-amber);">Hundradelar<br><span class="text-[10px] font-normal">(2:a dec.)</span></th>
+              <th class="pb-1.5 px-1.5 font-semibold">Tusendelar<br><span class="text-[10px] font-normal">(3:e dec.)</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="posTableDigitsRow" class="text-lg sm:text-xl font-bold border-t" style="border-color: var(--border-subtle);">
+              <!-- Populated by JS -->
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="rounded-xl p-3 elevated-card space-y-2" style="border-color: var(--accent-primary-border);">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent-primary);">
+            Interaktiv avrundningstestare
+          </span>
+          <button type="button" onclick="randomizePosDemoNumber()"
+                  class="text-[11px] font-semibold px-2.5 py-1 rounded-lg surface-card hover:opacity-80">
+            🎲 Nytt slumptal
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+          <label for="posDemoInput" class="font-medium" style="color: var(--text-secondary);">Tal:</label>
+          <input id="posDemoInput" type="text" value="148,372" oninput="updatePosDemo(this.value)"
+                 class="math-input px-2.5 py-1 rounded-lg text-sm font-bold w-28" />
+          <div class="flex gap-1.5">
+            <button type="button" id="posModeIntBtn" onclick="setPosDemoMode('int')"
+                    class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition">
+              Till heltal
+            </button>
+            <button type="button" id="posModeDec1Btn" onclick="setPosDemoMode('dec1')"
+                    class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition">
+              Till 1 decimal
+            </button>
+            <button type="button" id="posModeDec2Btn" onclick="setPosDemoMode('dec2')"
+                    class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition">
+              Till 2 decimaler
+            </button>
+          </div>
+        </div>
+
+        <div id="posDemoExplanation" class="text-xs sm:text-sm p-2 rounded-lg surface-card" style="color: var(--text-secondary);">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="flex justify-end">
+        <button type="button" onclick="closePositionModal()"
+                class="px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-sky-600 hover:bg-sky-500">
+          Jag förstår
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBTLE FOOTER -->
+  <footer class="max-w-6xl w-full mx-auto px-3 sm:px-4 py-1 text-[11px] flex flex-wrap items-center justify-between gap-2" style="color: var(--text-muted);">
+    <span>Matematik 1a · Linjära (<span class="mono">kx + m</span>) &amp; Exponentiella (<span class="mono">C · a<sup>x</sup></span>) funktioner</span>
+    <span class="hidden sm:inline">Lärargenvägar: <kbd class="px-1 py-0.5 rounded elevated-card mono">Shift+L</kbd> lås upp alla · <kbd class="px-1 py-0.5 rounded elevated-card mono">Shift+F</kbd> nästa uppgift</span>
+  </footer>
+
+  <script>
+    // =========================================================
+    // 1. STATE & CONSTANTS (SEQUENTIAL LOCKING 1 -> 2 -> 3 -> 4)
+    // =========================================================
+    const PHASES = [
+      { id: 1, title: '1. Snabbkoll', target: 12 },
+      { id: 2, title: '2. Guidad', target: 6 },
+      { id: 3, title: '3. Direkt', target: 8 },
+      { id: 4, title: '4. Utmaning', target: 4 }
+    ];
+
+    const state = {
+      theme: 'light',
+      activeDropdown: null,
+      currentPhase: 1,
+      unlockedPhases: { 1: true, 2: false, 3: false, 4: false },
+      progress: { 1: 0, 2: 0, 3: 0, 4: 0 },
+      completedCelebrated: { 1: false, 2: false, 3: false, 4: false },
+
+      // Adaptive routing tracker between Phase 3 and Phase 2
+      phase3ConsecutiveErrors: 0,
+      phase3TotalErrors: 0,
+      phase3NudgeDismissed: false,
+
+      // Balanced decks
+      phase1Deck: [],
+      phase2Deck: [],
+      phase3Deck: [],
+      phase4Deck: [],
+      recentSignatures: [],
+
+      // Current task
+      task: null,
+
+      // Editor state
+      editorHtml: '',
+      isSuperscriptMode: false,
+      activeEditorId: 'mathEditor',
+
+      // Phase 1 state
+      phase1Answered: false,
+      phase1Choice: null,
+
+      // Phase 2 sequential guided state: 1 -> '2a' -> '2b' -> 3
+      guidedStep: 1,
+      guidedConfirmedModel: null,
+      guidedParam1Val: null,
+      guidedParam2Val: null,
+
+      // Two-part sub-state ('a' | 'b' | null)
+      subPart: null,
+      partADone: false,
+
+      // Interpretation / Choice / Error-triggered rounding help
+      awaitingInterpretation: false,
+      interpretationDone: false,
+      interpretationSelectedIdx: null,
+      binaryChoiceSelected: null,
+      showRoundingHelpOnError: false,
+
+      // Phase 4 table gap inputs & hints
+      gap1Val: '',
+      gap3Val: '',
+      hintLevel: 0,
+      showFindAGuide: false,
+
+      // General task state
+      taskSolved: false,
+      feedback: null,
+
+      // Draggable graph guide lines
+      guideX: 0,
+      guideY: 0,
+      guideXVisible: false,
+      guideYVisible: false
+    };
+
+    function mSpan(html) {
+      return `<span class="mono whitespace-nowrap">${html}</span>`;
+    }
+
+    function escapeHtmlAttr(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function randChoice(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function rememberSignature(sig) {
+      state.recentSignatures.push(sig);
+      if (state.recentSignatures.length > 24) {
+        state.recentSignatures.shift();
+      }
+    }
+
+    function hasRecentSignature(sig) {
+      return state.recentSignatures.includes(sig);
+    }
+
+    // Shuffle multiple-choice options dynamically while tracking the updated correct index/id
+    function finalizeTaskChoices(task) {
+      if (Array.isArray(task.interpretationOptions) && typeof task.correctInterpretationIdx === 'number') {
+        const tagged = task.interpretationOptions.map((text, idx) => ({
+          text,
+          isCorrect: idx === task.correctInterpretationIdx
+        }));
+        const shuffled = shuffle(tagged);
+        task.interpretationOptions = shuffled.map(item => item.text);
+        task.correctInterpretationIdx = shuffled.findIndex(item => item.isCorrect);
+      }
+      if (Array.isArray(task.choiceOptions)) {
+        task.choiceOptions = shuffle(task.choiceOptions);
+      }
+      return task;
+    }
+
+    // =========================================================
+    // 2. THEME, DROPDOWNS, POSITION MODAL & CALCULATOR
+    // =========================================================
+    function toggleTheme() {
+      state.theme = state.theme === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.getElementById('themeIcon').textContent = state.theme === 'light' ? '🌙' : '☀️';
+      document.getElementById('themeLabel').textContent = state.theme === 'light' ? 'Mörkt läge' : 'Ljust läge';
+      renderWorkspace();
+    }
+
+    function toggleDropdown(name) {
+      state.activeDropdown = state.activeDropdown === name ? null : name;
+      document.getElementById('guideDropdown').classList.toggle('hidden', state.activeDropdown !== 'guide');
+      document.getElementById('calcDropdown').classList.toggle('hidden', state.activeDropdown !== 'calc');
+      document.getElementById('guideArrow').textContent = state.activeDropdown === 'guide' ? '▲' : '▼';
+      document.getElementById('calcArrow').textContent = state.activeDropdown === 'calc' ? '▲' : '▼';
+      if (state.activeDropdown === 'calc') {
+        setTimeout(() => document.getElementById('calcInput')?.focus(), 20);
+      }
+    }
+
+    const posDemoState = { rawStr: '148,372', mode: 'dec1' };
+
+    function openPositionModal(optionalPrefill = null) {
+      if (optionalPrefill !== null && Number.isFinite(optionalPrefill)) {
+        const formatted = fmtNum(optionalPrefill).replace(/\s+/g, '');
+        posDemoState.rawStr = formatted;
+        const inp = document.getElementById('posDemoInput');
+        if (inp) inp.value = formatted;
+      }
+      updatePosDemo(posDemoState.rawStr);
+      document.getElementById('positionModal').classList.remove('hidden');
+    }
+
+    function closePositionModal() {
+      document.getElementById('positionModal').classList.add('hidden');
+    }
+
+    function setPosDemoMode(mode) {
+      posDemoState.mode = mode;
+      updatePosDemo(posDemoState.rawStr);
+    }
+
+    function randomizePosDemoNumber() {
+      const whole = Math.floor(Math.random() * 850) + 12;
+      const d1 = Math.floor(Math.random() * 10);
+      const d2 = Math.floor(Math.random() * 10);
+      const d3 = Math.floor(Math.random() * 9) + 1;
+      const str = `${whole},${d1}${d2}${d3}`;
+      posDemoState.rawStr = str;
+      const inp = document.getElementById('posDemoInput');
+      if (inp) inp.value = str;
+      updatePosDemo(str);
+    }
+
+    function updatePosDemo(rawStr) {
+      posDemoState.rawStr = rawStr;
+      const cleaned = String(rawStr || '').trim().replace(/\s+/g, '').replace(',', '.');
+      const val = Number(cleaned);
+      const row = document.getElementById('posTableDigitsRow');
+      const expBox = document.getElementById('posDemoExplanation');
+
+      ['int', 'dec1', 'dec2'].forEach(m => {
+        const btn = document.getElementById(m === 'int' ? 'posModeIntBtn' : (m === 'dec1' ? 'posModeDec1Btn' : 'posModeDec2Btn'));
+        if (!btn) return;
+        if (posDemoState.mode === m) {
+          btn.style.backgroundColor = 'var(--accent-primary-bg)';
+          btn.style.borderColor = 'var(--accent-primary)';
+          btn.style.color = 'var(--accent-primary)';
+        } else {
+          btn.style.backgroundColor = 'var(--bg-surface)';
+          btn.style.borderColor = 'var(--border-subtle)';
+          btn.style.color = 'var(--text-secondary)';
+        }
+      });
+
+      if (!Number.isFinite(val) || val < 0) {
+        if (expBox) expBox.innerHTML = 'Skriv ett positivt decimaltal för att se hur avrundningen fungerar.';
+        return;
+      }
+
+      const fixed = val.toFixed(3);
+      const [intPart, decPart] = fixed.split('.');
+      const paddedInt = intPart.padStart(3, ' ');
+      const h = paddedInt[paddedInt.length - 3] === ' ' ? '–' : paddedInt[paddedInt.length - 3];
+      const t = paddedInt[paddedInt.length - 2] === ' ' ? '–' : paddedInt[paddedInt.length - 2];
+      const e = paddedInt[paddedInt.length - 1];
+      const d1 = decPart[0];
+      const d2 = decPart[1];
+      const d3 = decPart[2];
+
+      const mode = posDemoState.mode;
+      const targetStyle = 'background: var(--accent-emerald-bg); color: var(--accent-emerald);';
+      const lookStyle = 'background: var(--accent-amber-bg); color: var(--accent-amber); outline: 2px solid var(--accent-amber);';
+
+      if (row) {
+        row.innerHTML = `
+          <td class="pt-2">${h}</td>
+          <td class="pt-2">${t}</td>
+          <td class="pt-2 rounded-lg" style="${mode === 'int' ? targetStyle : ''}">${e}</td>
+          <td class="pt-2">,</td>
+          <td class="pt-2 rounded-lg" style="${mode === 'int' ? lookStyle : (mode === 'dec1' ? targetStyle : '')}">${d1}</td>
+          <td class="pt-2 rounded-lg" style="${mode === 'dec1' ? lookStyle : (mode === 'dec2' ? targetStyle : '')}">${d2}</td>
+          <td class="pt-2 rounded-lg" style="${mode === 'dec2' ? lookStyle : ''}">${d3}</td>
+        `;
+      }
+
+      if (expBox) {
+        let lookDigit, targetName, roundedVal, ruleText;
+        if (mode === 'int') {
+          lookDigit = Number(d1);
+          targetName = 'entalet (heltal)';
+          roundedVal = fmtNum(Math.round(val));
+          ruleText = lookDigit >= 5
+            ? `Tiondelssiffran är <strong>${lookDigit}</strong> (≥ 5), så vi avrundar <strong>uppåt</strong>`
+            : `Tiondelssiffran är <strong>${lookDigit}</strong> (< 5), så vi avrundar <strong>nedåt</strong>`;
+        } else if (mode === 'dec1') {
+          lookDigit = Number(d2);
+          targetName = 'tiondelen (1 decimal)';
+          roundedVal = fmtNum(Math.round(val * 10) / 10);
+          ruleText = lookDigit >= 5
+            ? `Hundradelssiffran är <strong>${lookDigit}</strong> (≥ 5), så vi avrundar <strong>uppåt</strong>`
+            : `Hundradelssiffran är <strong>${lookDigit}</strong> (< 5), så vi avrundar <strong>nedåt</strong>`;
+        } else {
+          lookDigit = Number(d3);
+          targetName = 'hundradelen (2 decimaler)';
+          roundedVal = fmtNum(Math.round(val * 100) / 100);
+          ruleText = lookDigit >= 5
+            ? `Tusendelssiffran är <strong>${lookDigit}</strong> (≥ 5), så vi avrundar <strong>uppåt</strong>`
+            : `Tusendelssiffran är <strong>${lookDigit}</strong> (< 5), så vi avrundar <strong>nedåt</strong>`;
+        }
+        expBox.innerHTML = `
+          <span class="inline-block px-1.5 py-0.5 rounded text-[11px] font-bold mr-1" style="${targetStyle}">Grön = avrundas</span>
+          <span class="inline-block px-1.5 py-0.5 rounded text-[11px] font-bold" style="${lookStyle}">Gul = bestämmer</span>
+          <div class="mt-1.5">
+            Avrunda <span class="mono font-bold">${fmtNum(val)}</span> till <strong>${targetName}</strong>: ${ruleText} →
+            <span class="mono font-bold text-base" style="color: var(--accent-emerald);">${roundedVal}</span>.
+          </div>
+        `;
+      }
+    }
+
+    const calcState = { lastAns: 0, history: [] };
+
+    function renderCalcHistory() {
+      const bar = document.getElementById('calcHistoryBar');
+      if (!bar) return;
+      if (calcState.history.length === 0) {
+        bar.classList.add('hidden');
+        return;
+      }
+      bar.classList.remove('hidden');
+      bar.innerHTML = calcState.history.map((item, idx) => `
+        <button type="button"
+                onclick="loadCalcHistory(${idx})"
+                class="px-2 py-0.5 rounded elevated-card hover:opacity-90 whitespace-nowrap shrink-0"
+                style="color: var(--text-secondary);">
+          ${item.expr} = <strong style="color: var(--accent-primary);">${item.resStr}</strong>
+        </button>
+      `).join('');
+    }
+
+    function loadCalcHistory(idx) {
+      const item = calcState.history[idx];
+      const inp = document.getElementById('calcInput');
+      if (!item || !inp) return;
+      inp.value = item.expr;
+      inp.focus();
+      inp.select();
+    }
+
+    function calcInsertText(snippet) {
+      const inp = document.getElementById('calcInput');
+      if (!inp) return;
+      inp.focus();
+      const start = inp.selectionStart ?? inp.value.length;
+      const end = inp.selectionEnd ?? inp.value.length;
+      const val = inp.value;
+      inp.value = val.slice(0, start) + snippet + val.slice(end);
+      const newPos = start + snippet.length;
+      inp.setSelectionRange(newPos, newPos);
+    }
+
+    function calcInsertAns() {
+      calcInsertText(fmtNum(calcState.lastAns).replace(/\s+/g, ''));
+    }
+
+    function calcBackspace() {
+      const inp = document.getElementById('calcInput');
+      if (!inp) return;
+      inp.focus();
+      const start = inp.selectionStart ?? inp.value.length;
+      const end = inp.selectionEnd ?? inp.value.length;
+      const val = inp.value;
+      if (start !== end) {
+        inp.value = val.slice(0, start) + val.slice(end);
+        inp.setSelectionRange(start, start);
+      } else if (start > 0) {
+        inp.value = val.slice(0, start - 1) + val.slice(end);
+        inp.setSelectionRange(start - 1, start - 1);
+      }
+    }
+
+    function calcClear() {
+      const inp = document.getElementById('calcInput');
+      const disp = document.getElementById('calcResultDisplay');
+      if (inp) {
+        inp.value = '';
+        inp.focus();
+      }
+      if (disp) {
+        disp.textContent = '= 0';
+        disp.style.color = 'var(--accent-primary)';
+      }
+    }
+
+    function evaluateMathString(rawInput) {
+      let expr = String(rawInput || '').trim();
+      if (!expr) return null;
+
+      expr = expr
+        .replace(/[\u2212\u2013\u2014]/g, '-')
+        .replace(/[\u00B7\u22C5×]/g, '*')
+        .replace(/÷/g, '/')
+        .replace(/,/g, '.')
+        .replace(/\s+/g, '');
+
+      expr = expr.replace(/√\(/g, 'Math.sqrt(').replace(/sqrt\(/gi, 'Math.sqrt(');
+      expr = expr.replace(/(\d)\(/g, '$1*(').replace(/\)\(/g, ')*(');
+
+      const stripped = expr.replace(/Math\.sqrt/g, '');
+      if (!/^[0-9+\-*/^().]+$/.test(stripped)) {
+        return NaN;
+      }
+
+      const jsExpr = expr.replace(/\^/g, '**');
+      try {
+        const val = new Function(`return (${jsExpr});`)();
+        return Number.isFinite(val) ? Math.round(val * 1e7) / 1e7 : NaN;
+      } catch (e) {
+        return NaN;
+      }
+    }
+
+    function calcEvaluate() {
+      const inp = document.getElementById('calcInput');
+      const disp = document.getElementById('calcResultDisplay');
+      if (!inp || !disp) return;
+
+      const raw = inp.value.trim();
+      if (!raw) return;
+
+      const val = evaluateMathString(raw);
+      if (val === null || Number.isNaN(val)) {
+        disp.textContent = '= Kontrollera uttrycket';
+        disp.style.color = 'var(--accent-rose)';
+        return;
+      }
+
+      calcState.lastAns = val;
+      const resFormatted = fmtNum(val);
+      disp.textContent = `= ${resFormatted}`;
+      disp.style.color = 'var(--accent-primary)';
+
+      if (calcState.history.length === 0 || calcState.history[0].expr !== raw) {
+        calcState.history.unshift({ expr: raw, resStr: resFormatted });
+        if (calcState.history.length > 5) calcState.history.pop();
+        renderCalcHistory();
+      }
+      inp.focus();
+    }
+
+    function handleCalcInputKeyDown(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        calcEvaluate();
+      } else if (e.key === 'ArrowUp' && calcState.history.length > 0) {
+        e.preventDefault();
+        loadCalcHistory(0);
+      }
+    }
+
+    // =========================================================
+    // 3. MATH FORMATTING, PARSERS & SUPERSCRIPT EDITOR
+    // =========================================================
+    function fmtNum(n) {
+      if (typeof n === 'number') {
+        if (Object.is(n, -0)) n = 0;
+        if (n < 0) return `−${fmtNum(Math.abs(n))}`;
+        const rounded = Math.round(n * 1e6) / 1e6;
+        const str = String(rounded).replace('.', ',');
+        const parts = str.split(',');
+        if (parts[0].length >= 4) {
+          parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        }
+        return parts.join(',');
+      }
+      return String(n).replace(/-/g, '−');
+    }
+
+    function formatLinearHtml(k, m, fnName = 'f', varChar = 'x') {
+      const kPart = k === 1 ? varChar : (k === -1 ? `−${varChar}` : `${fmtNum(k)}${varChar}`);
+      if (m === 0) return `${fnName}(${varChar}) = ${kPart}`;
+      const sign = m > 0 ? '+' : '−';
+      return `${fnName}(${varChar}) = ${kPart} ${sign} ${fmtNum(Math.abs(m))}`;
+    }
+
+    function formatExpHtml(c, a, fnName = 'f', varChar = 'x') {
+      return `${fnName}(${varChar}) = ${fmtNum(c)} · ${fmtNum(a)}<sup>${varChar}</sup>`;
+    }
+
+    function normalizeAscii(str) {
+      const supMap = {
+        '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4',
+        '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9',
+        'ˣ': 'x', 'ᵗ': 't', '⁻': '-', '⁺': '+'
+      };
+      let s = String(str || '').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹ˣᵗ⁻⁺]/g, ch => `^${supMap[ch]}`);
+      s = s.replace(/\^([0-9xt\-+])\^([0-9xt\-+])/g, '^$1$2');
+      return s
+        .trim()
+        .replace(/[\u2212\u2013\u2014]/g, '-')
+        .replace(/[\u00B7\u22C5×*]/g, '*')
+        .replace(/,/g, '.')
+        .replace(/\s+/g, '');
+    }
+
+    function getEditorNormalizedString(editorId = 'mathEditor') {
+      const ed = document.getElementById(editorId);
+      if (!ed) return '';
+      let raw = '';
+      function walk(node) {
+        if (node.nodeType === Node.TEXT_NODE) {
+          raw += node.textContent.replace(/\u200B/g, '');
+        } else if (node.nodeType === Node.ELEMENT_NODE) {
+          if (node.tagName === 'SUP') {
+            const inner = node.textContent.replace(/\u200B/g, '').trim();
+            if (inner.length > 0) raw += `^(${inner})`;
+          } else if (node.tagName !== 'BR') {
+            node.childNodes.forEach(walk);
+          }
+        }
+      }
+      ed.childNodes.forEach(walk);
+      return normalizeAscii(raw);
+    }
+
+    function syncEditorStateFromDom(editorId = 'mathEditor') {
+      const ed = document.getElementById(editorId);
+      if (!ed) return;
+      state.activeEditorId = editorId;
+      state.editorHtml = ed.innerHTML;
+      state.isSuperscriptMode = isCaretInsideSup(editorId);
+      updateSupButtonVisual();
+    }
+
+    function isCaretInsideSup(editorId = state.activeEditorId) {
+      const sel = window.getSelection();
+      if (!sel || sel.rangeCount === 0) return false;
+      let node = sel.anchorNode;
+      const ed = document.getElementById(editorId);
+      while (node && node !== ed) {
+        if (node.nodeType === Node.ELEMENT_NODE && node.tagName === 'SUP') return true;
+        node = node.parentNode;
+      }
+      return false;
+    }
+
+    function updateSupButtonVisual() {
+      const btn = document.getElementById('supToggleBtn');
+      const hint = document.getElementById('supModeIndicator');
+      if (btn) {
+        if (state.isSuperscriptMode) {
+          btn.style.backgroundColor = 'var(--accent-primary-bg)';
+          btn.style.borderColor = 'var(--accent-primary)';
+          btn.style.color = 'var(--accent-primary)';
+        } else {
+          btn.style.backgroundColor = '';
+          btn.style.borderColor = '';
+          btn.style.color = '';
+        }
+      }
+      if (hint) {
+        hint.classList.toggle('hidden', !state.isSuperscriptMode);
+      }
+    }
+
+    function exitSuperscriptAtCaret(editorId = state.activeEditorId) {
+      const ed = document.getElementById(editorId);
+      if (!ed) return;
+      const sel = window.getSelection();
+      if (!sel || sel.rangeCount === 0) return;
+
+      let supNode = null;
+      let node = sel.anchorNode;
+      while (node && node !== ed) {
+        if (node.nodeType === Node.ELEMENT_NODE && node.tagName === 'SUP') {
+          supNode = node;
+          break;
+        }
+        node = node.parentNode;
+      }
+      if (!supNode) return;
+
+      if (supNode.textContent.replace(/\u200B/g, '').trim() === '') {
+        const parent = supNode.parentNode;
+        const space = document.createTextNode('');
+        parent.replaceChild(space, supNode);
+        const r = document.createRange();
+        r.setStart(space, 0);
+        r.collapse(true);
+        sel.removeAllRanges();
+        sel.addRange(r);
+      } else {
+        const afterText = document.createTextNode('\u200B');
+        if (supNode.nextSibling) {
+          supNode.parentNode.insertBefore(afterText, supNode.nextSibling);
+        } else {
+          supNode.parentNode.appendChild(afterText);
+        }
+        const r = document.createRange();
+        r.setStart(afterText, 1);
+        r.collapse(true);
+        sel.removeAllRanges();
+        sel.addRange(r);
+      }
+      state.isSuperscriptMode = false;
+      state.editorHtml = ed.innerHTML;
+      updateSupButtonVisual();
+    }
+
+    function toggleSuperscriptMode(editorId = state.activeEditorId) {
+      const ed = document.getElementById(editorId) || document.getElementById('mathEditor');
+      if (!ed) return;
+      state.activeEditorId = ed.id;
+      ed.focus();
+
+      if (isCaretInsideSup(ed.id)) {
+        exitSuperscriptAtCaret(ed.id);
+        return;
+      }
+
+      const sel = window.getSelection();
+      let range;
+      if (sel && sel.rangeCount > 0 && ed.contains(sel.anchorNode)) {
+        range = sel.getRangeAt(0);
+      } else {
+        range = document.createRange();
+        range.selectNodeContents(ed);
+        range.collapse(false);
+      }
+
+      range.deleteContents();
+      const sup = document.createElement('sup');
+      const zwsp = document.createTextNode('\u200B');
+      sup.appendChild(zwsp);
+      range.insertNode(sup);
+
+      const newRange = document.createRange();
+      newRange.setStart(zwsp, 1);
+      newRange.collapse(true);
+      sel.removeAllRanges();
+      sel.addRange(newRange);
+
+      state.isSuperscriptMode = true;
+      state.editorHtml = ed.innerHTML;
+      updateSupButtonVisual();
+    }
+
+    function insertSnippet(snippet, editorId = state.activeEditorId) {
+      const ed = document.getElementById(editorId) || document.getElementById('mathEditor');
+      if (!ed) return;
+      state.activeEditorId = ed.id;
+      ed.focus();
+
+      if (snippet === '^') {
+        toggleSuperscriptMode(ed.id);
+        return;
+      }
+
+      if ([' + ', ' − ', ' = ', ' · '].includes(snippet) && isCaretInsideSup(ed.id)) {
+        exitSuperscriptAtCaret(ed.id);
+      }
+
+      const sel = window.getSelection();
+      let range;
+      if (sel && sel.rangeCount > 0 && ed.contains(sel.anchorNode)) {
+        range = sel.getRangeAt(0);
+      } else {
+        range = document.createRange();
+        range.selectNodeContents(ed);
+        range.collapse(false);
+      }
+      range.deleteContents();
+
+      if (snippet.endsWith('() = ')) {
+        const prefix = snippet.slice(0, -5);
+        const beforeParen = document.createTextNode(`${prefix}(`);
+        const afterParen = document.createTextNode(`) = `);
+        range.insertNode(afterParen);
+        range.insertNode(beforeParen);
+
+        const caretRange = document.createRange();
+        caretRange.setStartAfter(beforeParen);
+        caretRange.collapse(true);
+        sel.removeAllRanges();
+        sel.addRange(caretRange);
+      } else {
+        const txt = document.createTextNode(snippet);
+        range.insertNode(txt);
+        const caretRange = document.createRange();
+        caretRange.setStartAfter(txt);
+        caretRange.collapse(true);
+        sel.removeAllRanges();
+        sel.addRange(caretRange);
+      }
+
+      syncEditorStateFromDom(ed.id);
+    }
+
+    function handleEditorKeyDown(e, editorId = 'mathEditor') {
+      state.activeEditorId = editorId;
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        if (state.currentPhase === 2) checkPhase2Answer();
+        else if (state.currentPhase === 3) checkPhase3Answer();
+        else if (state.currentPhase === 4) checkPhase4Answer();
+        return;
+      }
+
+      if (e.key === '^') {
+        e.preventDefault();
+        toggleSuperscriptMode(editorId);
+        return;
+      }
+
+      if (isCaretInsideSup(editorId)) {
+        if (e.key === ' ' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          exitSuperscriptAtCaret(editorId);
+        } else if (['+', '-', '=', '*'].includes(e.key)) {
+          exitSuperscriptAtCaret(editorId);
+        }
+      }
+    }
+
+    function analyzeExactValue(c, a, x) {
+      const raw = c * Math.pow(a, x);
+      const clean = Math.round(raw * 1e7) / 1e7;
+      const str = String(clean);
+      const decPart = str.includes('.') ? str.split('.')[1] : '';
+      return { raw: clean, exactDecimals: decPart.length };
+    }
+
+    function evaluateLinearRhsVar(rhsNorm, varChar, expectedK, expectedM) {
+      if (rhsNorm.includes('(') || rhsNorm.includes(')')) {
+        return { valid: false, reason: 'unsimplified' };
+      }
+      const vLow = varChar.toLowerCase();
+      let expr = rhsNorm.toLowerCase();
+      if (expr.includes('^')) {
+        return { valid: false, reason: 'exp_instead_of_linear' };
+      }
+      const allowedRegex = new RegExp(`^[0-9${vLow}+\\-*.]+$`);
+      if (!allowedRegex.test(expr)) {
+        return { valid: false, reason: 'invalid' };
+      }
+      const leadRe = new RegExp(`(^|[+\\-])${vLow}`, 'g');
+      const coeffRe = new RegExp(`(\\d)${vLow}`, 'g');
+      const jsExpr = expr
+        .replace(leadRe, `$11*${vLow}`)
+        .replace(coeffRe, `$1*${vLow}`);
+
+      let y0, y1, ym2;
+      try {
+        const fn = new Function(vLow, `return ${jsExpr};`);
+        y0 = fn(0);
+        y1 = fn(1);
+        ym2 = fn(-2);
+      } catch (e) {
+        return { valid: false, reason: 'invalid' };
+      }
+
+      if (![y0, y1, ym2].every(Number.isFinite)) {
+        return { valid: false, reason: 'invalid' };
+      }
+
+      const exp0 = expectedM;
+      const exp1 = expectedK + expectedM;
+      const expm2 = -2 * expectedK + expectedM;
+      const close = (u, v) => Math.abs(u - v) < 1e-4;
+
+      if (close(y0, exp0) && close(y1, exp1) && close(ym2, expm2)) {
+        const vCount = (expr.match(new RegExp(vLow, 'g')) || []).length;
+        const terms = expr.replace(/^\+/, '').split(/(?=[+-])/).filter(Boolean);
+        if (vCount > 1 || terms.length > 2 || expr.includes('*')) {
+          return { valid: false, reason: 'unsimplified' };
+        }
+        return { valid: true };
+      }
+
+      if (close(y0, expectedK) && close(y1, expectedK + expectedM)) {
+        return { valid: false, reason: 'swapped_k_m' };
+      }
+
+      return { valid: false, reason: 'wrong_value' };
+    }
+
+    function evaluateExponentialRhsVar(rhsNorm, varChar, expectedC, expectedA) {
+      const vLow = varChar.toLowerCase();
+      let expr = rhsNorm.toLowerCase();
+
+      expr = expr.replace(/(\d)\(/g, '$1*(');
+      expr = expr.replace(/\)\(/g, ')*(');
+      expr = expr.replace(/\^([0-9a-z.\-+]+)/g, '^($1)');
+
+      if (!expr.includes('^')) {
+        if (expr.includes(vLow)) {
+          return { valid: false, reason: 'linear_instead_of_exp' };
+        }
+        return { valid: false, reason: 'invalid' };
+      }
+
+      const allowedRegex = new RegExp(`^[0-9${vLow}+\\-*^().]+$`);
+      if (!allowedRegex.test(expr)) {
+        return { valid: false, reason: 'invalid' };
+      }
+
+      const caretIdx = expr.indexOf('^');
+      if (!expr.slice(caretIdx + 1).includes(vLow)) {
+        return { valid: false, reason: 'missing_var_in_exp' };
+      }
+
+      const jsExpr = expr.replace(/\^/g, '**');
+
+      let y0, y1, y2, y3;
+      try {
+        const fn = new Function(vLow, `return ${jsExpr};`);
+        y0 = fn(0);
+        y1 = fn(1);
+        y2 = fn(2);
+        y3 = fn(3);
+      } catch (e) {
+        return { valid: false, reason: 'invalid' };
+      }
+
+      if (![y0, y1, y2, y3].every(Number.isFinite)) {
+        return { valid: false, reason: 'invalid' };
+      }
+
+      const exp0 = expectedC;
+      const exp1 = expectedC * expectedA;
+      const exp2 = expectedC * Math.pow(expectedA, 2);
+      const exp3 = expectedC * Math.pow(expectedA, 3);
+      const close = (u, v) => Math.abs(u - v) <= Math.max(1e-4, Math.abs(v) * 1e-4);
+
+      if (close(y0, exp0) && close(y1, exp1) && close(y2, exp2) && close(y3, exp3)) {
+        return { valid: true };
+      }
+
+      if (close(y0, expectedA) && close(y1, expectedA * expectedC)) {
+        return { valid: false, reason: 'swapped_c_a' };
+      }
+
+      if (close(y0, expectedC) && y0 !== 0) {
+        const impliedA = y1 / y0;
+        const pctDiff = Math.abs(expectedA - 1);
+        const pctWhole = Math.round(pctDiff * 100);
+        if (close(impliedA, pctDiff) || close(impliedA, pctWhole)) {
+          return { valid: false, reason: 'percent_not_ff' };
+        }
+        const additiveDiff = expectedC * expectedA - expectedC;
+        if (close(impliedA, additiveDiff)) {
+          return { valid: false, reason: 'additive_diff_as_a' };
+        }
+        if (close(impliedA, expectedA * expectedA)) {
+          return { valid: false, reason: 'forgot_sqrt_step2' };
+        }
+      }
+
+      return { valid: false, reason: 'wrong_value' };
+    }
+
+    // Strict notation parser for Fas 2 & Fas 3: returns hadProperNotation + acceptedPrefixDisplay
+    function parseNotationAnswer(normLower, fnLower, varLower, argVal, answerMode = 'eval_y', unitAliases = []) {
+      let rhs = normLower;
+      let hadProperNotation = false;
+      let wrongPrefix = false;
+
+      if (answerMode === 'solve_x') {
+        const expectedPrefix = `${varLower}=`;
+        if (rhs.startsWith(expectedPrefix)) {
+          rhs = rhs.slice(expectedPrefix.length);
+          hadProperNotation = true;
+        } else if (rhs.includes('=')) {
+          wrongPrefix = true;
+          rhs = rhs.slice(rhs.indexOf('=') + 1);
+        }
+      } else {
+        const validPrefixes = [
+          `${fnLower}(${argVal})=`,
+          `${fnLower}(${varLower})=`,
+          `y=`
+        ];
+        let matched = false;
+        for (const p of validPrefixes) {
+          if (rhs.startsWith(p)) {
+            rhs = rhs.slice(p.length);
+            hadProperNotation = true;
+            matched = true;
+            break;
+          }
+        }
+        if (!matched && rhs.includes('=')) {
+          wrongPrefix = true;
+          rhs = rhs.slice(rhs.indexOf('=') + 1);
+        }
+      }
+
+      let hadUnit = false;
+      for (const u of unitAliases) {
+        const uLow = normalizeAscii(u).toLowerCase();
+        if (rhs.endsWith(uLow) && rhs.length > uLow.length) {
+          rhs = rhs.slice(0, -uLow.length);
+          hadUnit = true;
+          break;
+        }
+      }
+
+      const num = Number(rhs);
+      if (!Number.isFinite(num)) return null;
+      return { num, hadProperNotation, wrongPrefix, hadUnit };
+    }
+
+    // =========================================================
+    // 4. PHASE 1: SNABBKOLL (12 PROBLEMS: 6 LINEAR / 6 EXPONENTIAL)
+    // =========================================================
+    function buildPhase1Item(rep, modelType) {
+      if (rep === 'graph') {
+        if (modelType === 'linear') {
+          const configs = [
+            { k: 1.5, m: 2, yMin: -2, yMax: 10 },
+            { k: -1.5, m: 8, yMin: -2, yMax: 10 },
+            { k: 2, m: 1, yMin: -2, yMax: 10 },
+            { k: -2, m: 9, yMin: -2, yMax: 10 }
+          ];
+          const cfg = randChoice(configs);
+          return {
+            rep: 'graph',
+            badge: 'Graf · Snabbkoll',
+            modelType: 'linear',
+            fn: (x) => cfg.k * x + cfg.m,
+            xMin: 0, xMax: 5, yMin: cfg.yMin, yMax: cfg.yMax,
+            xStep: 1, yStep: 2,
+            explain: `Grafen är en <strong>rät linje</strong>: varje gång ${mSpan('x')} ökar med 1 steg är differensen mellan ${mSpan('y')}-värdena konstant (${mSpan((cfg.k > 0 ? '+' : '') + fmtNum(cfg.k))}). Alltså <strong>linjär</strong>.`
+          };
+        } else {
+          const configs = [
+            { c: 1.5, a: 1.5, yMax: 12 },
+            { c: 10, a: 0.65, yMax: 12 },
+            { c: 1, a: 1.65, yMax: 12 },
+            { c: 9, a: 0.7, yMax: 10 }
+          ];
+          const cfg = randChoice(configs);
+          return {
+            rep: 'graph',
+            badge: 'Graf · Snabbkoll',
+            modelType: 'exponential',
+            fn: (x) => cfg.c * Math.pow(cfg.a, x),
+            xMin: 0, xMax: 5, yMin: 0, yMax: cfg.yMax,
+            xStep: 1, yStep: 2,
+            explain: `Grafen är en <strong>böjd kurva</strong>: differensen mellan ${mSpan('y')}-värdena är <strong>inte konstant</strong> (den ${cfg.a > 1 ? 'växer' : 'minskar'} i varje steg). Alltså <strong>exponentiell</strong>.`
+          };
+        }
+      }
+
+      if (rep === 'formula') {
+        if (modelType === 'linear') {
+          const k = randChoice([-35, -18, 12, 25, 40, 65]);
+          const m = randChoice([120, 250, 400, 600, 950]);
+          const fnName = randChoice(['f', 'g', 'h']);
+          const varChar = randChoice(['x', 't']);
+          return {
+            rep: 'formula',
+            badge: 'Formel · Snabbkoll',
+            modelType: 'linear',
+            formulaHtml: formatLinearHtml(k, m, fnName, varChar),
+            explain: `Formeln har formen ${mSpan(`kx + m`)} där ${mSpan(varChar)} står på basraden. Differensen mellan ${mSpan('y')}-värdena är konstant (${mSpan((k > 0 ? '+' : '') + fmtNum(k))}). Alltså <strong>linjär</strong>.`
+          };
+        } else {
+          const c = randChoice([200, 450, 1200, 3500, 8000]);
+          const a = randChoice([0.82, 0.91, 1.04, 1.08, 1.15]);
+          const fnName = randChoice(['f', 'g', 'N']);
+          const varChar = randChoice(['x', 't']);
+          return {
+            rep: 'formula',
+            badge: 'Formel · Snabbkoll',
+            modelType: 'exponential',
+            formulaHtml: formatExpHtml(c, a, fnName, varChar),
+            explain: `Variabeln ${mSpan(varChar)} sitter i <strong>exponent</strong> (${mSpan('C · a<sup>' + varChar + '</sup>')}). Differensen mellan ${mSpan('y')}-värdena är inte konstant. Alltså <strong>exponentiell</strong>.`
+          };
+        }
+      }
+
+      if (rep === 'table') {
+        if (modelType === 'linear') {
+          const m = randChoice([40, 80, 120, 200, 300]);
+          const k = randChoice([-25, -15, 20, 35, 50]);
+          const xs = [0, 1, 2, 3];
+          const ys = xs.map(x => m + k * x);
+          return {
+            rep: 'table',
+            badge: 'Värdetabell · Snabbkoll',
+            modelType: 'linear',
+            xs, ys,
+            explain: `När ${mSpan('x')} ökar med 1 steg är differensen mellan ${mSpan('y')}-värdena <strong>konstant</strong> (${mSpan((k > 0 ? '+' : '') + fmtNum(k))} i varje steg). Alltså <strong>linjär</strong>.`
+          };
+        } else {
+          const c = randChoice([100, 200, 400, 500]);
+          const a = randChoice([0.5, 1.2, 1.5, 2]);
+          const xs = [0, 1, 2, 3];
+          const ys = xs.map(x => Math.round(c * Math.pow(a, x) * 100) / 100);
+          const d1 = ys[1] - ys[0];
+          const d2 = ys[2] - ys[1];
+          return {
+            rep: 'table',
+            badge: 'Värdetabell · Snabbkoll',
+            modelType: 'exponential',
+            xs, ys,
+            explain: `Differensen mellan ${mSpan('y')}-värdena är <strong>inte konstant</strong> (först ${mSpan((d1 > 0 ? '+' : '') + fmtNum(d1))}, sedan ${mSpan((d2 > 0 ? '+' : '') + fmtNum(d2))}), men kvoten är konstant (${mSpan('· ' + fmtNum(a))}). Alltså <strong>exponentiell</strong>.`
+          };
+        }
+      }
+
+      // Word descriptions
+      if (modelType === 'linear') {
+        const scenarios = [
+          () => {
+            const m = randChoice([50, 80, 120]);
+            const k = randChoice([15, 25, 35]);
+            return {
+              text: `En elsparkcykel kostar ${mSpan(m + ' kr')} i startavgift och därefter ${mSpan(k + ' kr')} per minut.`,
+              explain: `Kostnaden ökar med samma konstanta belopp (${mSpan('+' + k + ' kr')}) varje minut — differensen mellan ${mSpan('y')}-värdena är konstant. Alltså <strong>linjär</strong>.`
+            };
+          },
+          () => {
+            const m = randChoice([400, 600, 900]);
+            const k = randChoice([25, 40, 50]);
+            return {
+              text: `En vattentank innehåller ${mSpan(m + ' liter')} och töms med exakt ${mSpan(k + ' liter')} varje timme.`,
+              explain: `Vattenmängden minskar med lika många liter (${mSpan('−' + k + ' liter')}) varje timme — differensen mellan ${mSpan('y')}-värdena är konstant. Alltså <strong>linjär</strong>.`
+            };
+          },
+          () => {
+            const m = randChoice([1500, 2000, 3000]);
+            const k = randChoice([250, 400, 500]);
+            return {
+              text: `Du startar ett sparkonto med ${mSpan(fmtNum(m) + ' kr')} och sätter in exakt ${mSpan(k + ' kr')} varje månad (utan ränta).`,
+              explain: `Saldot ökar med en konstant differens på ${mSpan('+' + k + ' kr')} varje månad. Alltså <strong>linjär</strong>.`
+            };
+          }
+        ];
+        const sc = randChoice(scenarios)();
+        return {
+          rep: 'word',
+          badge: 'Textbeskrivning · Snabbkoll',
+          modelType: 'linear',
+          text: sc.text,
+          explain: sc.explain
+        };
+      } else {
+        const scenarios = [
+          () => {
+            const c = randChoice([18000, 24000, 32000]);
+            const p = randChoice([3, 4, 5]);
+            return {
+              text: `En lön på ${mSpan(fmtNum(c) + ' kr')} ökar med ${mSpan(p + ' %')} varje år.`,
+              explain: `En procentuell ökning med ${mSpan(p + ' %')} ger olika många kronor varje år — differensen mellan ${mSpan('y')}-värdena är inte konstant, utan multipliceras med ${mSpan(fmtNum(1 + p / 100))}. Alltså <strong>exponentiell</strong>.`
+            };
+          },
+          () => {
+            const c = randChoice([14000, 18000, 25000]);
+            const p = randChoice([12, 15, 20]);
+            return {
+              text: `Värdet på en moped som kostar ${mSpan(fmtNum(c) + ' kr')} minskar med ${mSpan(p + ' %')} per år.`,
+              explain: `Minskning med ${mSpan(p + ' %')} per år ger en icke-konstant differens mellan ${mSpan('y')}-värdena och förändringsfaktorn ${mSpan(fmtNum(1 - p / 100))}. Alltså <strong>exponentiell</strong>.`
+            };
+          },
+          () => {
+            const c = randChoice([300, 500, 800]);
+            return {
+              text: `Antalet bakterier i en odling startar på ${mSpan(c + ' st')} och fördubblas varje timme.`,
+              explain: `”Fördubblas” betyder multiplicering med ${mSpan('2')} varje timme — differensen mellan ${mSpan('y')}-värdena växer och är inte konstant. Alltså <strong>exponentiell</strong>.`
+            };
+          }
+        ];
+        const sc = randChoice(scenarios)();
+        return {
+          rep: 'word',
+          badge: 'Textbeskrivning · Snabbkoll',
+          modelType: 'exponential',
+          text: sc.text,
+          explain: sc.explain
+        };
+      }
+    }
+
+    function generatePhase1Deck() {
+      const reps = ['graph', 'formula', 'table', 'word'];
+      const items = [];
+      reps.forEach((rep, idx) => {
+        if (idx % 2 === 0) {
+          items.push(buildPhase1Item(rep, 'linear'));
+          items.push(buildPhase1Item(rep, 'linear'));
+          items.push(buildPhase1Item(rep, 'exponential'));
+        } else {
+          items.push(buildPhase1Item(rep, 'exponential'));
+          items.push(buildPhase1Item(rep, 'exponential'));
+          items.push(buildPhase1Item(rep, 'linear'));
+        }
+      });
+      return shuffle(items);
+    }
+
+    function generatePhase1Task() {
+      if (state.phase1Deck.length === 0) {
+        state.phase1Deck = generatePhase1Deck();
+      }
+      return state.phase1Deck.pop();
+    }
+
+    // =========================================================
+    // 5. PHASE 2 & 3 DYNAMIC GENERATORS
+    //    - Full equation/notation required
+    //    - Balanced & shuffled interpretation options
+    //    - No highlightPoints on Graph Reading (Fas 2 & 3)
+    // =========================================================
+    function buildFormulaCalcTask(modelType) {
+      if (modelType === 'linear') {
+        const scenarios = [
+          () => {
+            const m = randChoice([60, 80, 110, 150]);
+            const k = randChoice([15, 25, 35, 45]);
+            const xVal = randChoice([6, 8, 10, 12]);
+            const ans = m + k * xVal;
+            const sig = `fc_lin_eval_${m}_${k}_${xVal}`;
+            return finalizeTaskChoices({
+              sig,
+              badge: 'Formel · Beräkna värde',
+              modelType: 'linear',
+              fnName: 'K', varChar: 'x',
+              answerMode: 'eval_y',
+              formulaHtml: formatLinearHtml(k, m, 'K', 'x'),
+              param1: { key: 'm', label: `Startvärde ${mSpan('m')} (då ${mSpan('x = 0')})`, value: m },
+              param2: { key: 'k', label: `Lutning / ökning per steg (${mSpan('k')})`, value: k },
+              guidedStep2Summary: `Startvärde ${mSpan(`m = ${fmtNum(m)}`)}, lutning ${mSpan(`k = ${fmtNum(k)}`)}. Sätt nu in ${mSpan(`x = ${xVal}`)}.`,
+              prompt: `Kostnaden ${mSpan('K(x)')} kr för att hyra en släpvagn i ${mSpan('x')} timmar beskrivs av ${mSpan(formatLinearHtml(k, m, 'K', 'x'))}.<br/>Beräkna ${mSpan(`K(${xVal})`)}, dvs. kostnaden för ${mSpan(xVal + ' timmar')}.`,
+              inputLabel: `Skriv hela svaret som ${mSpan(`K(${xVal}) = ...`)}:`,
+              exampleNotation: `K(${xVal}) = ${fmtNum(ans)}`,
+              evalArg: xVal,
+              exactVal: ans,
+              requiredDecimals: 0,
+              unitLabel: 'kr',
+              unitAliases: ['kr', 'kronor'],
+              explain: `Sätt in ${mSpan(`x = ${xVal}`)}: ${mSpan(`K(${xVal}) = ${fmtNum(k)} · ${xVal} + ${fmtNum(m)} = ${fmtNum(ans)} kr`)}.`,
+              interpretationQuestion: `Vad betyder svaret ${mSpan(`K(${xVal}) = ${fmtNum(ans)}`)} i det här sammanhanget?`,
+              interpretationOptions: [
+                `Att hyra släpvagnen i ${xVal} timmar ger en total kostnad på ${fmtNum(ans)} kr.`,
+                `Att varje enskild timme med släpvagnen kostar exakt ${fmtNum(ans)} kr.`,
+                `Att den fasta startavgiften för släpvagnen är ${fmtNum(ans)} kr totalt.`
+              ],
+              correctInterpretationIdx: 0
+            });
+          },
+          () => {
+            const m = randChoice([450, 600, 750, 900]);
+            const k = randChoice([-30, -45, -50, -60]);
+            const xTarget = randChoice([5, 6, 8, 10]);
+            const yTarget = m + k * xTarget;
+            const sig = `fc_lin_solve_${m}_${k}_${xTarget}`;
+            return finalizeTaskChoices({
+              sig,
+              badge: 'Formel · Lös ekvation',
+              modelType: 'linear',
+              fnName: 'V', varChar: 't',
+              answerMode: 'solve_x',
+              formulaHtml: formatLinearHtml(k, m, 'V', 't'),
+              param1: { key: 'm', label: `Startvärde ${mSpan('m')} (då ${mSpan('t = 0')})`, value: m },
+              param2: { key: 'k', label: `Förändring per minut (${mSpan('k')}, med minustecken)`, value: k },
+              guidedStep2Summary: `Startvärde ${mSpan(`m = ${fmtNum(m)}`)}, lutning ${mSpan(`k = ${fmtNum(k)}`)}. Lös ${mSpan(`${fmtNum(k)}t + ${fmtNum(m)} = ${fmtNum(yTarget)}`)}.`,
+              prompt: `Vattenvolymen ${mSpan('V(t)')} liter i en bassäng efter ${mSpan('t')} minuter ges av ${mSpan(formatLinearHtml(k, m, 'V', 't'))}.<br/>Efter hur många minuter (${mSpan('t')}) är vattenvolymen ${mSpan(fmtNum(yTarget) + ' liter')}?`,
+              inputLabel: `Skriv hela svaret som ${mSpan('t = ...')}:`,
+              exampleNotation: `t = ${xTarget}`,
+              evalArg: xTarget,
+              exactVal: xTarget,
+              requiredDecimals: 0,
+              unitLabel: 'minuter',
+              unitAliases: ['min', 'minuter'],
+              explain: `Lös ekvationen ${mSpan(`${fmtNum(k)}t + ${fmtNum(m)} = ${fmtNum(yTarget)}`)} ⇒ ${mSpan(`${fmtNum(k)}t = ${fmtNum(yTarget - m)}`)} ⇒ ${mSpan(`t = ${xTarget} min`)}.`,
+              interpretationQuestion: `Vad beskriver den negativa lutningen ${mSpan(`k = ${fmtNum(k)}`)} i formeln?`,
+              interpretationOptions: [
+                `Vattenvolymen minskar med ${fmtNum(Math.abs(k))} liter per minut (konstant differens).`,
+                `Bassängen rymmer som mest ${fmtNum(Math.abs(k))} liter vatten när den är full.`,
+                `Vattenvolymen minskar med ${fmtNum(Math.abs(k))} procent under varje minut.`
+              ],
+              correctInterpretationIdx: 0
+            });
+          }
+        ];
+        return randChoice(scenarios)();
+      } else {
+        const scenarios = [
+          () => {
+            const c = randChoice([18000, 22000, 25000, 32000]);
+            const a = randChoice([1.03, 1.04, 1.05, 1.06]);
+            const xVal = randChoice([4, 5, 6, 7]);
+            const exactInfo = analyzeExactValue(c, a, xVal);
+            const roundedAns = Math.round(exactInfo.raw);
+            const sig = `fc_exp_grow_${c}_${a}_${xVal}`;
+            const pctStr = fmtNum(Math.round((a - 1) * 1000) / 10);
+            return finalizeTaskChoices({
+              sig,
+              badge: 'Formel · Beräkna värde',
+              modelType: 'exponential',
+              fnName: 'f', varChar: 'x',
+              answerMode: 'eval_y',
+              formulaHtml: formatExpHtml(c, a, 'f', 'x'),
+              param1: { key: 'c', label: `Startvärde ${mSpan('C')} (då ${mSpan('x = 0')})`, value: c },
+              param2: { key: 'a', label: `Förändringsfaktor ${mSpan('a')}`, value: a },
+              guidedStep2Summary: `Startvärde ${mSpan(`C = ${fmtNum(c)}`)}, förändringsfaktor ${mSpan(`a = ${fmtNum(a)}`)}. Beräkna ${mSpan(`f(${xVal})`)}.`,
+              prompt: `Antalet invånare ${mSpan('f(x)')} i en kommun ${mSpan('x')} år efter 2020 beskrivs av ${mSpan(formatExpHtml(c, a, 'f', 'x'))}.<br/>Beräkna ${mSpan(`f(${xVal})`)}. Avrunda till <strong>heltal</strong>.`,
+              inputLabel: `Skriv hela svaret som ${mSpan(`f(${xVal}) = ...`)} (heltal):`,
+              exampleNotation: `f(${xVal}) = ${fmtNum(roundedAns)}`,
+              evalArg: xVal,
+              exactVal: roundedAns,
+              unroundedVal: exactInfo.raw,
+              requiredDecimals: 0,
+              unitLabel: 'invånare',
+              unitAliases: ['inv', 'invanare', 'invånare', 'st'],
+              explain: `Sätt in ${mSpan(`x = ${xVal}`)}: ${mSpan(`f(${xVal}) = ${fmtNum(c)} · ${fmtNum(a)}<sup>${xVal}</sup> ≈ ${fmtNum(Math.round(exactInfo.raw * 100) / 100)} ≈ ${fmtNum(roundedAns)}`)}.`,
+              interpretationQuestion: `Vilken årlig förändring motsvarar förändringsfaktorn ${mSpan(`a = ${fmtNum(a)}`)}?`,
+              interpretationOptions: [
+                `Invånarantalet ökar med ${pctStr} % varje år jämfört med året innan.`,
+                `Invånarantalet ökar med ${fmtNum(a)} % varje år jämfört med året innan.`,
+                `Invånarantalet ökar med exakt ${fmtNum(a)} personer under varje år.`
+              ],
+              correctInterpretationIdx: 0
+            });
+          },
+          () => {
+            const c = randChoice([16000, 20000, 28000, 35000]);
+            const a = randChoice([0.82, 0.85, 0.88, 0.9]);
+            const xVal = randChoice([3, 4, 5]);
+            const exactInfo = analyzeExactValue(c, a, xVal);
+            const roundedAns = Math.round(exactInfo.raw);
+            const sig = `fc_exp_decay_${c}_${a}_${xVal}`;
+            const dropPct = fmtNum(Math.round((1 - a) * 100));
+            const keepPct = fmtNum(Math.round(a * 100));
+            return finalizeTaskChoices({
+              sig,
+              badge: 'Formel · Beräkna värde',
+              modelType: 'exponential',
+              fnName: 'V', varChar: 't',
+              answerMode: 'eval_y',
+              formulaHtml: formatExpHtml(c, a, 'V', 't'),
+              param1: { key: 'c', label: `Startvärde ${mSpan('C')} (då ${mSpan('t = 0')})`, value: c },
+              param2: { key: 'a', label: `Förändringsfaktor ${mSpan('a')}`, value: a },
+              guidedStep2Summary: `Startvärde ${mSpan(`C = ${fmtNum(c)}`)}, förändringsfaktor ${mSpan(`a = ${fmtNum(a)}`)}. Beräkna ${mSpan(`V(${xVal})`)}.`,
+              prompt: `Värdet ${mSpan('V(t)')} kr på en dator ${mSpan('t')} år efter inköp ges av ${mSpan(formatExpHtml(c, a, 'V', 't'))}.<br/>Beräkna datorns värde efter ${mSpan(xVal + ' år')}. Avrunda till <strong>heltal</strong>.`,
+              inputLabel: `Skriv hela svaret som ${mSpan(`V(${xVal}) = ...`)} (heltal):`,
+              exampleNotation: `V(${xVal}) = ${fmtNum(roundedAns)}`,
+              evalArg: xVal,
+              exactVal: roundedAns,
+              unroundedVal: exactInfo.raw,
+              requiredDecimals: 0,
+              unitLabel: 'kr',
+              unitAliases: ['kr', 'kronor'],
+              explain: `Sätt in ${mSpan(`t = ${xVal}`)}: ${mSpan(`V(${xVal}) = ${fmtNum(c)} · ${fmtNum(a)}<sup>${xVal}</sup> ≈ ${fmtNum(Math.round(exactInfo.raw * 100) / 100)} ≈ ${fmtNum(roundedAns)} kr`)}.`,
+              interpretationQuestion: `Hur förändras datorns värde varje år enligt ${mSpan(`a = ${fmtNum(a)}`)}?`,
+              interpretationOptions: [
+                `Värdet minskar med ${dropPct} % varje år och ${keepPct} % av värdet återstår.`,
+                `Värdet minskar med ${keepPct} % varje år och ${dropPct} % av värdet återstår.`,
+                `Värdet minskar med ${fmtNum(a)} kr per år efter det första inköpsåret.`
+              ],
+              correctInterpretationIdx: 0
+            });
+          }
+        ];
+        return randChoice(scenarios)();
+      }
+    }
+
+    function buildGraphReadTask(modelType) {
+      // NO highlightPoints on Grafisk avläsning (Fas 2 & Fas 3)
+      if (modelType === 'linear') {
+        const configs = [
+          { k: 100, m: 200, xMax: 6, yMax: 900, yStep: 100, mode: 'findY', qX: 4 },
+          { k: 150, m: 100, xMax: 6, yMax: 1000, yStep: 100, mode: 'findX', qX: 4 },
+          { k: -100, m: 800, xMax: 6, yMax: 900, yStep: 100, mode: 'findY', qX: 5 },
+          { k: -150, m: 900, xMax: 6, yMax: 1000, yStep: 150, mode: 'findX', qX: 4 }
+        ];
+        const cfg = randChoice(configs);
+        const qY = cfg.k * cfg.qX + cfg.m;
+        const sig = `gr_lin_${cfg.k}_${cfg.m}_${cfg.mode}_${cfg.qX}`;
+        const isFindY = cfg.mode === 'findY';
+
+        return finalizeTaskChoices({
+          sig,
+          badge: 'Graf · Grafisk avläsning',
+          modelType: 'linear',
+          fnName: 'f', varChar: 'x',
+          answerMode: isFindY ? 'eval_y' : 'solve_x',
+          fn: (x) => cfg.k * x + cfg.m,
+          xMin: 0, xMax: cfg.xMax, yMin: 0, yMax: cfg.yMax,
+          xStep: 1, yStep: cfg.yStep,
+          param1: { key: 'm', label: `Startvärde ${mSpan('m')} (skärning med ${mSpan('y')}-axeln)`, value: cfg.m },
+          param2: { key: 'k', label: `Lutning ${mSpan('k')} (förändring när ${mSpan('x')} ökar med 1)`, value: cfg.k },
+          guidedStep2Summary: isFindY
+            ? `Dra den lodräta hjälplinjen till ${mSpan(`x = ${cfg.qX}`)} och läs av motsvarande ${mSpan('y')}-värde på linjen.`
+            : `Dra den vågräta hjälplinjen till ${mSpan(`y = ${fmtNum(qY)}`)} och läs av motsvarande ${mSpan('x')}-värde på linjen.`,
+          prompt: isFindY
+            ? `Grafen visar en linjär funktion ${mSpan('y = f(x)')}. Använd hjälplinjerna i grafen och bestäm ${mSpan(`f(${cfg.qX})`)}.`
+            : `Grafen visar en linjär funktion ${mSpan('y = f(x)')}. Lös ekvationen ${mSpan(`f(x) = ${fmtNum(qY)}`)} grafiskt.`,
+          inputLabel: isFindY ? `Skriv hela svaret som ${mSpan(`f(${cfg.qX}) = ...`)}:` : `Skriv hela svaret som ${mSpan('x = ...')}:`,
+          exampleNotation: isFindY ? `f(${cfg.qX}) = ${fmtNum(qY)}` : `x = ${cfg.qX}`,
+          evalArg: cfg.qX,
+          exactVal: isFindY ? qY : cfg.qX,
+          requiredDecimals: 0,
+          unitLabel: '',
+          unitAliases: [],
+          explain: isFindY
+            ? `Gå från ${mSpan(`x = ${cfg.qX}`)} upp till linjen och läs av ${mSpan(`f(${cfg.qX}) = ${fmtNum(qY)}`)}.`
+            : `Gå från ${mSpan(`y = ${fmtNum(qY)}`)} till linjen och läs av ${mSpan(`x = ${cfg.qX}`)}.`,
+          interpretationQuestion: `Hur ser man direkt i grafen att ${mSpan('f(x)')} är en linjär funktion?`,
+          interpretationOptions: [
+            `Grafen är en rät linje där differensen mellan ${mSpan('y')}-värdena är konstant.`,
+            `Grafen skär den lodräta ${mSpan('y')}-axeln ovanför origo i första kvadranten.`,
+            `Grafen lutar jämnt uppåt eller nedåt över hela det synliga intervallet.`
+          ],
+          correctInterpretationIdx: 0
+        });
+      } else {
+        const configs = [
+          { c: 100, a: 2, xMax: 4, yMax: 900, yStep: 100, mode: 'findY', qX: 3 },
+          { c: 100, a: 2, xMax: 4, yMax: 900, yStep: 100, mode: 'findX', qX: 2 },
+          { c: 800, a: 0.5, xMax: 4, yMax: 900, yStep: 100, mode: 'findY', qX: 2 },
+          { c: 800, a: 0.5, xMax: 4, yMax: 900, yStep: 100, mode: 'findX', qX: 3 },
+          { c: 200, a: 1.5, xMax: 4, yMax: 800, yStep: 100, mode: 'findY', qX: 2 }
+        ];
+        const cfg = randChoice(configs);
+        const qY = Math.round(cfg.c * Math.pow(cfg.a, cfg.qX) * 100) / 100;
+        const sig = `gr_exp_${cfg.c}_${cfg.a}_${cfg.mode}_${cfg.qX}`;
+        const isFindY = cfg.mode === 'findY';
+
+        return finalizeTaskChoices({
+          sig,
+          badge: 'Graf · Grafisk avläsning',
+          modelType: 'exponential',
+          fnName: 'g', varChar: 'x',
+          answerMode: isFindY ? 'eval_y' : 'solve_x',
+          fn: (x) => cfg.c * Math.pow(cfg.a, x),
+          xMin: 0, xMax: cfg.xMax, yMin: 0, yMax: cfg.yMax,
+          xStep: 1, yStep: cfg.yStep,
+          param1: { key: 'c', label: `Startvärde ${mSpan('C')} (värdet då ${mSpan('x = 0')})`, value: cfg.c },
+          param2: { key: 'a', label: `Förändringsfaktor ${mSpan('a')} (${mSpan('g(1) / g(0)')})`, value: cfg.a },
+          guidedStep2Summary: isFindY
+            ? `Dra den lodräta hjälplinjen till ${mSpan(`x = ${cfg.qX}`)} och läs av kurvans ${mSpan('y')}-värde.`
+            : `Dra den vågräta hjälplinjen till ${mSpan(`y = ${fmtNum(qY)}`)} och läs av kurvans ${mSpan('x')}-värde.`,
+          prompt: isFindY
+            ? `Grafen visar en exponentialfunktion ${mSpan('y = g(x)')}. Använd hjälplinjerna i grafen och bestäm ${mSpan(`g(${cfg.qX})`)}.`
+            : `Grafen visar en exponentialfunktion ${mSpan('y = g(x)')}. Lös ekvationen ${mSpan(`g(x) = ${fmtNum(qY)}`)} grafiskt.`,
+          inputLabel: isFindY ? `Skriv hela svaret som ${mSpan(`g(${cfg.qX}) = ...`)}:` : `Skriv hela svaret som ${mSpan('x = ...')}:`,
+          exampleNotation: isFindY ? `g(${cfg.qX}) = ${fmtNum(qY)}` : `x = ${cfg.qX}`,
+          evalArg: cfg.qX,
+          exactVal: isFindY ? qY : cfg.qX,
+          requiredDecimals: 0,
+          unitLabel: '',
+          unitAliases: [],
+          explain: isFindY
+            ? `Gå från ${mSpan(`x = ${cfg.qX}`)} upp till kurvan och läs av ${mSpan(`g(${cfg.qX}) = ${fmtNum(qY)}`)}.`
+            : `Gå från ${mSpan(`y = ${fmtNum(qY)}`)} till kurvan och läs av ${mSpan(`x = ${cfg.qX}`)}.`,
+          interpretationQuestion: `Hur ser man i grafen att ${mSpan('g(x)')} är exponentiell och inte linjär?`,
+          interpretationOptions: [
+            `Kurvan är böjd eftersom differensen mellan ${mSpan('y')}-värdena inte är konstant.`,
+            `Kurvan startar på den lodräta axeln vid punkten ${mSpan(`(0; ${cfg.c})`)} i grafen.`,
+            `Kurvan håller sig helt ovanför den vågräta ${mSpan('x')}-axeln i hela figuren.`
+          ],
+          correctInterpretationIdx: 0
+        });
+      }
+    }
+
+    function buildTextModelingTask(modelType) {
+      if (modelType === 'linear') {
+        const scenarios = [
+          () => {
+            const m = randChoice([80, 120, 150, 200]);
+            const k = randChoice([25, 35, 45, 60]);
+            const xB = randChoice([6, 8, 10]);
+            const yB = m + k * xB;
+            return {
+              sig: `txt_lin_gym_${m}_${k}_${xB}`,
+              fnName: 'K', varChar: 'x', k, m,
+              prompt: `Ett klättergym tar ${mSpan(m + ' kr')} i engångsavgift för utrustning och därefter ${mSpan(k + ' kr')} per besök.<br/><strong>a)</strong> Skriv en funktion ${mSpan('K(x)')} för totalkostnaden efter ${mSpan('x')} besök.<br/><strong>b)</strong> Hur många besök har du gjort om totalkostnaden är ${mSpan(fmtNum(yB) + ' kr')}?`,
+              partB: {
+                answerMode: 'solve_x',
+                prompt: `<strong>b)</strong> Hur många besök (${mSpan('x')}) har du gjort om totalkostnaden är ${mSpan(fmtNum(yB) + ' kr')}?`,
+                inputLabel: `Skriv hela svaret som ${mSpan('x = ...')}:`,
+                exampleNotation: `x = ${xB}`,
+                evalArg: xB,
+                exactVal: xB,
+                requiredDecimals: 0,
+                unitLabel: 'besök',
+                unitAliases: ['besok', 'besök', 'st'],
+                explain: `Lös ${mSpan(`${k}x + ${m} = ${fmtNum(yB)}`)} ⇒ ${mSpan(`${k}x = ${fmtNum(yB - m)}`)} ⇒ ${mSpan(`x = ${xB} besök`)}.`
+              },
+              interpretationQuestion: `Vad beskriver talet ${mSpan(String(k))} i formeln ${mSpan(formatLinearHtml(k, m, 'K', 'x'))}?`,
+              interpretationOptions: [
+                `Att kostnaden ökar med ${k} kr för varje nytt besök (konstant differens).`,
+                `Att den fasta engångsavgiften för utrustningen är ${k} kr första gången.`,
+                `Att man får ${k} besök gratis innan avgiften börjar räknas per gång.`
+              ],
+              correctInterpretationIdx: 0
+            };
+          },
+          () => {
+            const m = randChoice([500, 650, 800]);
+            const k = randChoice([-25, -40, -50]);
+            const xB = randChoice([6, 8, 10]);
+            const yB = m + k * xB;
+            return {
+              sig: `txt_lin_tank_${m}_${k}_${xB}`,
+              fnName: 'V', varChar: 't', k, m,
+              prompt: `En regnvattentunna innehåller ${mSpan(m + ' liter')} vatten. När kranen öppnas rinner det ut ${mSpan(Math.abs(k) + ' liter')} per minut.<br/><strong>a)</strong> Skriv en funktion ${mSpan('V(t)')} för vattenvolymen efter ${mSpan('t')} minuter.<br/><strong>b)</strong> Beräkna ${mSpan(`V(${xB})`)}.`,
+              partB: {
+                answerMode: 'eval_y',
+                prompt: `<strong>b)</strong> Beräkna vattenvolymen ${mSpan(`V(${xB})`)} efter ${mSpan(xB + ' minuter')}.`,
+                inputLabel: `Skriv hela svaret som ${mSpan(`V(${xB}) = ...`)}:`,
+                exampleNotation: `V(${xB}) = ${yB}`,
+                evalArg: xB,
+                exactVal: yB,
+                requiredDecimals: 0,
+                unitLabel: 'liter',
+                unitAliases: ['l', 'liter'],
+                explain: `Sätt in ${mSpan(`t = ${xB}`)}: ${mSpan(`V(${xB}) = ${k} · ${xB} + ${m} = ${yB} liter`)}.`
+              },
+              interpretationQuestion: `Vad betyder likheten ${mSpan(`V(${xB}) = ${yB}`)} i sammanhanget?`,
+              interpretationOptions: [
+                `Efter ${xB} minuter återstår det ${yB} liter vatten kvar i tunnan.`,
+                `Det har runnit ut exakt ${yB} liter vatten under de första ${xB} minuterna.`,
+                `Tunnan rymmer totalt ${yB} liter vatten när den är helt fylld.`
+              ],
+              correctInterpretationIdx: 0
+            };
+          }
+        ];
+        const sc = randChoice(scenarios)();
+        return finalizeTaskChoices({
+          sig: sc.sig,
+          badge: 'Textuppgift · Linjär modell',
+          modelType: 'linear',
+          fnName: sc.fnName,
+          varChar: sc.varChar,
+          k: sc.k,
+          m: sc.m,
+          param1: { key: 'm', label: `Startvärde ${mSpan('m')} (värdet då ${mSpan(sc.varChar + ' = 0')})`, value: sc.m },
+          param2: { key: 'k', label: `Lutning ${mSpan('k')} (förändring per steg)`, value: sc.k },
+          prompt: sc.prompt,
+          inputLabel: `<strong>a)</strong> Skriv formeln ${mSpan(`${sc.fnName}(${sc.varChar}) = kx + m`)}:`,
+          expectedHtml: formatLinearHtml(sc.k, sc.m, sc.fnName, sc.varChar),
+          partB: sc.partB,
+          interpretationQuestion: sc.interpretationQuestion,
+          interpretationOptions: sc.interpretationOptions,
+          correctInterpretationIdx: sc.correctInterpretationIdx
+        });
+      } else {
+        const scenarios = [
+          () => {
+            const c = randChoice([16000, 22000, 28000, 34000]);
+            const pct = randChoice([4, 6, 8, 12]);
+            const a = Math.round((1 + pct / 100) * 1000) / 1000;
+            const xB = randChoice([4, 5, 6]);
+            const exactInfo = analyzeExactValue(c, a, xB);
+            const roundedAns = Math.round(exactInfo.raw);
+            return {
+              sig: `txt_exp_grow_${c}_${pct}_${xB}`,
+              fnName: 'f', varChar: 'x', c, a, pct, dir: 'increase',
+              prompt: `En elcykel kostar ${mSpan(fmtNum(c) + ' kr')} och stiger i samlarvärde med ${mSpan(pct + ' %')} per år.<br/><strong>a)</strong> Skriv en funktion ${mSpan('f(x)')} för värdet efter ${mSpan('x')} år.<br/><strong>b)</strong> Beräkna värdet efter ${mSpan(xB + ' år')}. Avrunda till <strong>heltal</strong>.`,
+              partB: {
+                answerMode: 'eval_y',
+                prompt: `<strong>b)</strong> Beräkna värdet ${mSpan(`f(${xB})`)} efter ${mSpan(xB + ' år')}. Avrunda till <strong>heltal</strong>.`,
+                inputLabel: `Skriv hela svaret som ${mSpan(`f(${xB}) = ...`)} (heltal):`,
+                exampleNotation: `f(${xB}) = ${fmtNum(roundedAns)}`,
+                evalArg: xB,
+                exactVal: roundedAns,
+                unroundedVal: exactInfo.raw,
+                requiredDecimals: 0,
+                unitLabel: 'kr',
+                unitAliases: ['kr', 'kronor'],
+                explain: `${mSpan(`f(${xB}) = ${fmtNum(c)} · ${fmtNum(a)}<sup>${xB}</sup> ≈ ${fmtNum(Math.round(exactInfo.raw * 100) / 100)} ≈ ${fmtNum(roundedAns)} kr`)}.`
+              },
+              interpretationQuestion: `Varför blir förändringsfaktorn ${mSpan(`a = ${fmtNum(a)}`)} vid en ökning med ${mSpan(pct + ' %')}?`,
+              interpretationOptions: [
+                `Det nya värdet utgör ${mSpan(`100 % + ${pct} % = ${100 + pct} % = ${fmtNum(a)}`)} av föregående års värde.`,
+                `Man adderar en konstant ökning på ${pct} kr till värdet varje nytt år.`,
+                `Man multiplicerar startvärdet med procentsatsen ${pct} för varje år.`
+              ],
+              correctInterpretationIdx: 0
+            };
+          },
+          () => {
+            const c = randChoice([18000, 24000, 30000, 40000]);
+            const pct = randChoice([10, 12, 15, 20]);
+            const a = Math.round((1 - pct / 100) * 1000) / 1000;
+            const xB = randChoice([3, 4, 5]);
+            const exactInfo = analyzeExactValue(c, a, xB);
+            const roundedAns = Math.round(exactInfo.raw);
+            return {
+              sig: `txt_exp_decay_${c}_${pct}_${xB}`,
+              fnName: 'V', varChar: 't', c, a, pct, dir: 'decrease',
+              prompt: `En fyrhjuling kostar ${mSpan(fmtNum(c) + ' kr')} som ny och minskar i värde med ${mSpan(pct + ' %')} per år.<br/><strong>a)</strong> Skriv en funktion ${mSpan('V(t)')} för värdet efter ${mSpan('t')} år.<br/><strong>b)</strong> Beräkna värdet efter ${mSpan(xB + ' år')}. Avrunda till <strong>heltal</strong>.`,
+              partB: {
+                answerMode: 'eval_y',
+                prompt: `<strong>b)</strong> Beräkna värdet ${mSpan(`V(${xB})`)} efter ${mSpan(xB + ' år')}. Avrunda till <strong>heltal</strong>.`,
+                inputLabel: `Skriv hela svaret som ${mSpan(`V(${xB}) = ...`)} (heltal):`,
+                exampleNotation: `V(${xB}) = ${fmtNum(roundedAns)}`,
+                evalArg: xB,
+                exactVal: roundedAns,
+                unroundedVal: exactInfo.raw,
+                requiredDecimals: 0,
+                unitLabel: 'kr',
+                unitAliases: ['kr', 'kronor'],
+                explain: `${mSpan(`V(${xB}) = ${fmtNum(c)} · ${fmtNum(a)}<sup>${xB}</sup> ≈ ${fmtNum(Math.round(exactInfo.raw * 100) / 100)} ≈ ${fmtNum(roundedAns)} kr`)}.`
+              },
+              interpretationQuestion: `Vad betyder likheten ${mSpan(`V(${xB}) = ${fmtNum(roundedAns)}`)} i sammanhanget?`,
+              interpretationOptions: [
+                `Efter ${xB} år är fyrhjulingens värde ungefär ${fmtNum(roundedAns)} kr.`,
+                `Fyrhjulingen har tappat totalt ${fmtNum(roundedAns)} kr sedan inköpet.`,
+                `Värdeminskningen är exakt ${fmtNum(roundedAns)} kr under varje enskilt år.`
+              ],
+              correctInterpretationIdx: 0
+            };
+          }
+        ];
+        const sc = randChoice(scenarios)();
+        return finalizeTaskChoices({
+          sig: sc.sig,
+          badge: 'Textuppgift · Exponentiell modell',
+          modelType: 'exponential',
+          fnName: sc.fnName,
+          varChar: sc.varChar,
+          c: sc.c,
+          a: sc.a,
+          pct: sc.pct,
+          dir: sc.dir,
+          param1: { key: 'c', label: `Startvärde ${mSpan('C')} (värdet då ${mSpan(sc.varChar + ' = 0')})`, value: sc.c },
+          param2: { key: 'a', label: `Förändringsfaktor ${mSpan('a')} (${sc.dir === 'increase' ? `1 + ${sc.pct}/100` : `1 − ${sc.pct}/100`})`, value: sc.a },
+          prompt: sc.prompt,
+          inputLabel: `<strong>a)</strong> Skriv formeln ${mSpan(`${sc.fnName}(${sc.varChar}) = C · a<sup>${sc.varChar}</sup>`)}:`,
+          expectedHtml: formatExpHtml(sc.c, sc.a, sc.fnName, sc.varChar),
+          partB: sc.partB,
+          interpretationQuestion: sc.interpretationQuestion,
+          interpretationOptions: sc.interpretationOptions,
+          correctInterpretationIdx: sc.correctInterpretationIdx
+        });
+      }
+    }
+
+    function buildTableModelingTask(modelType) {
+      if (modelType === 'linear') {
+        const m = randChoice([60, 100, 140, 220, 350]);
+        const k = randChoice([-30, -20, 25, 40, 55]);
+        const xs = [0, 1, 2, 3];
+        const ys = xs.map(x => m + k * x);
+        const xB = randChoice([6, 8, 10]);
+        const yB = m + k * xB;
+        return finalizeTaskChoices({
+          sig: `tbl_lin_${m}_${k}_${xB}`,
+          badge: 'Värdetabell · Linjär modell',
+          modelType: 'linear',
+          fnName: 'f', varChar: 'x',
+          xs, ys, k, m,
+          param1: { key: 'm', label: `Startvärde ${mSpan('m')} (läs av ${mSpan('f(0)')} i tabellen)`, value: m },
+          param2: { key: 'k', label: `Konstant differens ${mSpan('k')} (${mSpan('f(1) − f(0)')})`, value: k },
+          prompt: `Värdetabellen visar en funktion ${mSpan('f(x)')} som startar vid ${mSpan('x = 0')}.<br/><strong>a)</strong> Bestäm en formel för ${mSpan('f(x)')}.<br/><strong>b)</strong> Beräkna ${mSpan(`f(${xB})`)}.`,
+          inputLabel: `<strong>a)</strong> Skriv formeln ${mSpan('f(x) = kx + m')}:`,
+          expectedHtml: formatLinearHtml(k, m, 'f', 'x'),
+          partB: {
+            answerMode: 'eval_y',
+            prompt: `<strong>b)</strong> Använd din formel för att beräkna ${mSpan(`f(${xB})`)}.`,
+            inputLabel: `Skriv hela svaret som ${mSpan(`f(${xB}) = ...`)}:`,
+            exampleNotation: `f(${xB}) = ${fmtNum(yB)}`,
+            evalArg: xB,
+            exactVal: yB,
+            requiredDecimals: 0,
+            unitLabel: '',
+            unitAliases: [],
+            explain: `Sätt in ${mSpan(`x = ${xB}`)}: ${mSpan(`f(${xB}) = ${fmtNum(k)} · ${xB} + ${fmtNum(m)} = ${fmtNum(yB)}`)}.`
+          },
+          interpretationQuestion: `Hur avgör du från värdetabellen att sambandet är linjärt?`,
+          interpretationOptions: [
+            `Differensen mellan ${mSpan('y')}-värdena är konstant (${mSpan((k > 0 ? '+' : '') + fmtNum(k))}) när ${mSpan('x')} ökar med 1.`,
+            `Tabellen startar vid ${mSpan('x = 0')} och ökar med ett helt steg i varje kolumn.`,
+            `Samtliga ${mSpan('y')}-värden i tabellen är jämna heltal utan några decimaler.`
+          ],
+          correctInterpretationIdx: 0
+        });
+      } else {
+        const configs = [
+          { c: 200, a: 1.5 },
+          { c: 400, a: 1.2 },
+          { c: 500, a: 0.8 },
+          { c: 800, a: 0.5 },
+          { c: 1000, a: 1.1 }
+        ];
+        const cfg = randChoice(configs);
+        const xs = [0, 1, 2, 3];
+        const ys = xs.map(x => Math.round(cfg.c * Math.pow(cfg.a, x) * 1000) / 1000);
+        const xB = 5;
+        const exactInfo = analyzeExactValue(cfg.c, cfg.a, xB);
+        const needRound = exactInfo.exactDecimals > 1;
+        const ansB = needRound ? Math.round(exactInfo.raw * 10) / 10 : exactInfo.raw;
+        return finalizeTaskChoices({
+          sig: `tbl_exp_${cfg.c}_${cfg.a}_${xB}`,
+          badge: 'Värdetabell · Exponentiell modell',
+          modelType: 'exponential',
+          fnName: 'f', varChar: 'x',
+          xs, ys, c: cfg.c, a: cfg.a,
+          param1: { key: 'c', label: `Startvärde ${mSpan('C')} (läs av ${mSpan('f(0)')} i tabellen)`, value: cfg.c },
+          param2: { key: 'a', label: `Förändringsfaktor ${mSpan('a')} (${mSpan('f(1) / f(0)')})`, value: cfg.a },
+          prompt: `Värdetabellen visar en funktion ${mSpan('f(x)')} som startar vid ${mSpan('x = 0')}.<br/><strong>a)</strong> Bestäm en formel för ${mSpan('f(x)')}.<br/><strong>b)</strong> Beräkna ${mSpan(`f(${xB})`)}${needRound ? '. Avrunda till <strong>en decimal</strong>' : ''}.`,
+          inputLabel: `<strong>a)</strong> Skriv formeln ${mSpan('f(x) = C · a<sup>x</sup>')}:`,
+          expectedHtml: formatExpHtml(cfg.c, cfg.a, 'f', 'x'),
+          partB: {
+            answerMode: 'eval_y',
+            prompt: `<strong>b)</strong> Beräkna ${mSpan(`f(${xB})`)}${needRound ? '. Avrunda till <strong>en decimal</strong>' : ''}.`,
+            inputLabel: `Skriv hela svaret som ${mSpan(`f(${xB}) = ...`)}${needRound ? ' (1 decimal)' : ''}:`,
+            exampleNotation: `f(${xB}) = ${fmtNum(ansB)}`,
+            evalArg: xB,
+            exactVal: ansB,
+            unroundedVal: exactInfo.raw,
+            requiredDecimals: needRound ? 1 : exactInfo.exactDecimals,
+            unitLabel: '',
+            unitAliases: [],
+            explain: `${mSpan(`f(${xB}) = ${fmtNum(cfg.c)} · ${fmtNum(cfg.a)}<sup>${xB}</sup> = ${fmtNum(exactInfo.raw)}`)}${needRound ? ` ≈ ${mSpan(fmtNum(ansB))}` : ''}.`
+          },
+          interpretationQuestion: `Hur kontrollerar du i tabellen att ${mSpan('f(x)')} är exponentiell?`,
+          interpretationOptions: [
+            `Differensen mellan ${mSpan('y')}-värdena ändras, men kvoten ${mSpan('f(1)/f(0) = ' + fmtNum(cfg.a))} är konstant.`,
+            `Alla ${mSpan('y')}-värden i tabellen förändras åt samma håll i samtliga kolumner.`,
+            `Variabeln ${mSpan('x')} ökar med exakt ett steg mellan varje kolumn i tabellen.`
+          ],
+          correctInterpretationIdx: 0
+        });
+      }
+    }
+
+    function pickUniqueTask(builderFn) {
+      let candidate = null;
+      for (let i = 0; i < 12; i++) {
+        candidate = builderFn();
+        if (!hasRecentSignature(candidate.sig)) break;
+      }
+      rememberSignature(candidate.sig);
+      return candidate;
+    }
+
+    function generatePhase2Deck() {
+      const firstHalf = Math.random() < 0.5 ? ['linear', 'exponential'] : ['exponential', 'linear'];
+      const secondHalf = Math.random() < 0.5 ? ['linear', 'exponential'] : ['exponential', 'linear'];
+      const lastTwo = Math.random() < 0.5 ? ['linear', 'exponential'] : ['exponential', 'linear'];
+
+      const deck = [
+        pickUniqueTask(() => buildFormulaCalcTask(firstHalf[0])),
+        pickUniqueTask(() => buildFormulaCalcTask(firstHalf[1])),
+        pickUniqueTask(() => buildGraphReadTask(secondHalf[0])),
+        pickUniqueTask(() => buildGraphReadTask(secondHalf[1])),
+        pickUniqueTask(() => buildTextModelingTask(lastTwo[0])),
+        pickUniqueTask(() => buildTableModelingTask(lastTwo[1]))
+      ];
+      return deck.reverse();
+    }
+
+    function generatePhase2Task() {
+      if (state.phase2Deck.length === 0) {
+        state.phase2Deck = generatePhase2Deck();
+      }
+      return state.phase2Deck.pop();
+    }
+
+    function generatePhase3Deck() {
+      const pair1 = Math.random() < 0.5 ? ['linear', 'exponential'] : ['exponential', 'linear'];
+      const pair2 = Math.random() < 0.5 ? ['linear', 'exponential'] : ['exponential', 'linear'];
+      const pair3 = Math.random() < 0.5 ? ['linear', 'exponential'] : ['exponential', 'linear'];
+      const pair4 = Math.random() < 0.5 ? ['linear', 'exponential'] : ['exponential', 'linear'];
+
+      const deck = [
+        pickUniqueTask(() => buildFormulaCalcTask(pair1[0])),
+        pickUniqueTask(() => buildFormulaCalcTask(pair1[1])),
+        pickUniqueTask(() => buildGraphReadTask(pair2[0])),
+        pickUniqueTask(() => buildGraphReadTask(pair2[1])),
+        pickUniqueTask(() => buildTextModelingTask(pair3[0])),
+        pickUniqueTask(() => buildTextModelingTask(pair3[1])),
+        pickUniqueTask(() => buildTableModelingTask(pair4[0])),
+        pickUniqueTask(() => buildTableModelingTask(pair4[1]))
+      ];
+      return deck.reverse();
+    }
+
+    function generatePhase3Task() {
+      if (state.phase3Deck.length === 0) {
+        state.phase3Deck = generatePhase3Deck();
+      }
+      return state.phase3Deck.pop();
+    }
+
+    // =========================================================
+    // 6. PHASE 4: UTMANING (4 MA 1a C/A-LEVEL CHALLENGES)
+    // =========================================================
+    function buildChallenge1_ReverseGraph() {
+      const configs = [
+        { c: 200, a: 1.5, yMax: 800, yStep: 100 },
+        { c: 400, a: 1.2, yMax: 800, yStep: 100 },
+        { c: 800, a: 0.5, yMax: 900, yStep: 100 },
+        { c: 500, a: 0.8, yMax: 600, yStep: 100 }
+      ];
+      const cfg = randChoice(configs);
+      const y1 = Math.round(cfg.c * cfg.a * 100) / 100;
+      const y2 = Math.round(cfg.c * Math.pow(cfg.a, 2) * 100) / 100;
+      const y3 = Math.round(cfg.c * Math.pow(cfg.a, 3) * 100) / 100;
+
+      return {
+        challengeType: 'reverse_graph',
+        badge: 'Utmaning 1/4 · Omvänd graf → formel (C/A-nivå)',
+        fnName: 'f', varChar: 'x',
+        c: cfg.c, a: cfg.a,
+        fn: (x) => cfg.c * Math.pow(cfg.a, x),
+        xMin: 0, xMax: 3, yMin: 0, yMax: cfg.yMax,
+        xStep: 1, yStep: cfg.yStep,
+        highlightPoints: [[0, cfg.c], [1, y1], [2, y2]],
+        hasFindAGuide: true,
+        findAGuideHtml: `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="rounded-lg p-3 surface-card space-y-1.5" style="border-left: 3px solid var(--accent-emerald);">
+              <div class="font-bold" style="color: var(--accent-emerald);">Metod 1: Från datapunkter / tabell (kvoten)</div>
+              <p style="color: var(--text-secondary);">
+                Läs av punkterna i grafen som en tabell:
+                <br>• ${mSpan(`x = 0 ⇒ y<sub>0</sub> = ${fmtNum(cfg.c)}`)}
+                <br>• ${mSpan(`x = 1 ⇒ y<sub>1</sub> = ${fmtNum(y1)}`)}
+                <br>• ${mSpan(`x = 2 ⇒ y<sub>2</sub> = ${fmtNum(y2)}`)}
+              </p>
+              <p style="color: var(--text-secondary);">
+                <strong>1 steg i ${mSpan('x')}:</strong> ${mSpan(`a = y<sub>1</sub> / y<sub>0</sub> = ${fmtNum(y1)} / ${fmtNum(cfg.c)} = <strong>${fmtNum(cfg.a)}</strong>`)}.
+                <br><strong>Över 2 steg i ${mSpan('x')}:</strong> ${mSpan(`a = √(y<sub>2</sub> / y<sub>0</sub>) = √(${fmtNum(y2)} / ${fmtNum(cfg.c)}) = √(${fmtNum(cfg.a * cfg.a)}) = <strong>${fmtNum(cfg.a)}</strong>`)}.
+              </p>
+            </div>
+            <div class="rounded-lg p-3 surface-card space-y-1.5" style="border-left: 3px solid var(--accent-primary);">
+              <div class="font-bold" style="color: var(--accent-primary);">Metod 2: Med ekvation</div>
+              <p style="color: var(--text-secondary);">
+                <strong>Steg 1:</strong> Sätt in ${mSpan(`C = ${fmtNum(cfg.c)}`)} och punkten ${mSpan(`(2, ${fmtNum(y2)})`)} i ${mSpan('f(x) = C · a<sup>x</sup>')}:
+                <br>${mSpan(`${fmtNum(cfg.c)} · a<sup>2</sup> = ${fmtNum(y2)}`)}
+              </p>
+              <p style="color: var(--text-secondary);">
+                <strong>Steg 2:</strong> Dividera med ${mSpan(fmtNum(cfg.c))}:
+                <br>${mSpan(`a<sup>2</sup> = ${fmtNum(y2)} / ${fmtNum(cfg.c)} = ${fmtNum(cfg.a * cfg.a)}`)}
+              </p>
+              <p style="color: var(--text-secondary);">
+                <strong>Steg 3:</strong> Dra roten ur (eftersom ${mSpan('a &gt; 0')}):
+                <br>${mSpan(`a = √(${fmtNum(cfg.a * cfg.a)}) = <strong>${fmtNum(cfg.a)}</strong>`)}
+              </p>
+            </div>
+          </div>
+        `,
+        prompt: `Grafen visar en exponentialfunktion ${mSpan('f(x) = C · a<sup>x</sup>')} som passerar genom punkterna ${mSpan(`(0, ${fmtNum(cfg.c)})`)}, ${mSpan(`(1, ${fmtNum(y1)})`)} och ${mSpan(`(2, ${fmtNum(y2)})`)}.<br/><strong>a)</strong> Bestäm formeln för ${mSpan('f(x)')}.<br/><strong>b)</strong> Beräkna ${mSpan('f(3)')}.`,
+        inputLabel: `<strong>a)</strong> Skriv formeln ${mSpan('f(x) = C · a<sup>x</sup>')}:`,
+        expectedHtml: formatExpHtml(cfg.c, cfg.a, 'f', 'x'),
+        hints: [
+          `<strong>Ledtråd 1:</strong> Startvärdet är ${mSpan(`C = f(0) = ${fmtNum(cfg.c)}`)}. Hitta förändringsfaktorn ${mSpan('a')} genom att ta kvoten mellan två på varandra följande ${mSpan('y')}-värden (${mSpan('y<sub>1</sub> / y<sub>0</sub>')}) eller lösa ${mSpan(`${fmtNum(cfg.c)} · a<sup>2</sup> = ${fmtNum(y2)}`)}.`,
+          `<strong>Ledtråd 2:</strong> ${mSpan(`a = ${fmtNum(y1)} / ${fmtNum(cfg.c)} = ${fmtNum(cfg.a)}`)} (eller ${mSpan(`√(${fmtNum(y2)}/${fmtNum(cfg.c)}) = ${fmtNum(cfg.a)}`)}). Formeln blir ${mSpan(formatExpHtml(cfg.c, cfg.a, 'f', 'x'))}.`
+        ],
+        partB: {
+          answerMode: 'eval_y',
+          prompt: `<strong>b)</strong> Använd din formel för att beräkna ${mSpan('f(3)')}.`,
+          inputLabel: `Skriv hela svaret som ${mSpan('f(3) = ...')}:`,
+          exampleNotation: `f(3) = ${fmtNum(y3)}`,
+          evalArg: 3,
+          exactVal: y3,
+          requiredDecimals: 0,
+          unitLabel: '',
+          unitAliases: [],
+          explain: `${mSpan(`f(3) = ${fmtNum(cfg.c)} · ${fmtNum(cfg.a)}<sup>3</sup> = ${fmtNum(y3)}`)}.`
+        }
+      };
+    }
+
+    function buildChallenge2_TableGaps() {
+      const configs = [
+        { c: 200, a: 1.5 },
+        { c: 400, a: 1.2 },
+        { c: 500, a: 0.8 },
+        { c: 800, a: 0.5 },
+        { c: 250, a: 1.4 }
+      ];
+      const cfg = randChoice(configs);
+      const y1 = Math.round(cfg.c * cfg.a * 100) / 100;
+      const y2 = Math.round(cfg.c * Math.pow(cfg.a, 2) * 100) / 100;
+      const y3 = Math.round(cfg.c * Math.pow(cfg.a, 3) * 100) / 100;
+
+      return {
+        challengeType: 'table_gaps',
+        badge: 'Utmaning 2/4 · Värdetabell med luckor (C/A-nivå)',
+        fnName: 'f', varChar: 'x',
+        c: cfg.c, a: cfg.a,
+        xs: [0, 1, 2, 3],
+        ys: [cfg.c, y1, y2, y3],
+        hasFindAGuide: true,
+        findAGuideHtml: `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="rounded-lg p-3 surface-card space-y-1.5" style="border-left: 3px solid var(--accent-emerald);">
+              <div class="font-bold" style="color: var(--accent-emerald);">Metod 1: Från datapunkterna i tabellen</div>
+              <p style="color: var(--text-secondary);">
+                Från ${mSpan('x = 0')} till ${mSpan('x = 2')} är det <strong>2 steg</strong>, så startvärdet multipliceras med ${mSpan('a · a = a<sup>2</sup>')}:
+                <br>${mSpan(`a<sup>2</sup> = y<sub>2</sub> / y<sub>0</sub> = ${fmtNum(y2)} / ${fmtNum(cfg.c)} = ${fmtNum(cfg.a * cfg.a)}`)}
+                <br>${mSpan(`a = √(${fmtNum(cfg.a * cfg.a)}) = <strong>${fmtNum(cfg.a)}</strong>`)}
+              </p>
+              <p style="color: var(--text-secondary);">
+                <strong>Kontrollera i tabellen:</strong>
+                <br>${mSpan(`f(1) = ${fmtNum(cfg.c)} · ${fmtNum(cfg.a)} = ${fmtNum(y1)}`)}
+                <br>${mSpan(`f(2) = ${fmtNum(y1)} · ${fmtNum(cfg.a)} = ${fmtNum(y2)}`)} (stämmer!)
+              </p>
+            </div>
+            <div class="rounded-lg p-3 surface-card space-y-1.5" style="border-left: 3px solid var(--accent-primary);">
+              <div class="font-bold" style="color: var(--accent-primary);">Metod 2: Med ekvation</div>
+              <p style="color: var(--text-secondary);">
+                <strong>Steg 1:</strong> Läs av ${mSpan(`C = f(0) = ${fmtNum(cfg.c)}`)} och ställ upp ${mSpan('f(2) = C · a<sup>2</sup>')}:
+                <br>${mSpan(`${fmtNum(cfg.c)} · a<sup>2</sup> = ${fmtNum(y2)}`)}
+              </p>
+              <p style="color: var(--text-secondary);">
+                <strong>Steg 2:</strong> Dividera båda led med ${mSpan(fmtNum(cfg.c))}:
+                <br>${mSpan(`a<sup>2</sup> = ${fmtNum(y2)} / ${fmtNum(cfg.c)} = ${fmtNum(cfg.a * cfg.a)}`)}
+              </p>
+              <p style="color: var(--text-secondary);">
+                <strong>Steg 3:</strong> Dra roten ur (eftersom ${mSpan('a &gt; 0')}):
+                <br>${mSpan(`a = √(${fmtNum(cfg.a * cfg.a)}) = <strong>${fmtNum(cfg.a)}</strong>`)}
+              </p>
+            </div>
+          </div>
+        `,
+        prompt: `Värdetabellen visar en exponentialfunktion ${mSpan('f(x) = C · a<sup>x</sup>')} där värdena för ${mSpan('x = 1')} och ${mSpan('x = 3')} saknas.<br/>Fyll i de två luckorna i tabellen och skriv formeln för ${mSpan('f(x)')}.`,
+        inputLabel: `Skriv formeln ${mSpan('f(x) = C · a<sup>x</sup>')}:`,
+        expectedHtml: formatExpHtml(cfg.c, cfg.a, 'f', 'x'),
+        hints: [
+          `<strong>Ledtråd 1:</strong> Mellan ${mSpan('x = 0')} och ${mSpan('x = 2')} tas 2 steg, så ${mSpan(`${fmtNum(cfg.c)} · a<sup>2</sup> = ${fmtNum(y2)}`)}. Observera att differensen mellan ${mSpan('y')}-värdena inte är konstant (så ta inte medelvärdet!).`,
+          `<strong>Ledtråd 2:</strong> ${mSpan(`a<sup>2</sup> = ${fmtNum(y2)} / ${fmtNum(cfg.c)} = ${fmtNum(cfg.a * cfg.a)}`)} ⇒ ${mSpan(`a = √(${fmtNum(cfg.a * cfg.a)}) = ${fmtNum(cfg.a)}`)}. Multiplicera med ${mSpan(fmtNum(cfg.a))} för varje steg i tabellen.`
+        ]
+      };
+    }
+
+    function buildChallenge3_Intersection() {
+      const validConfigs = [
+        { k: 100, m: 200, c: 100, a: 2, xInt: 2, yInt: 400, yMax: 900, yStep: 100 },
+        { k: 300, m: 200, c: 200, a: 2, xInt: 2, yInt: 800, yMax: 1000, yStep: 200 },
+        { k: 125, m: 200, c: 200, a: 1.5, xInt: 2, yInt: 450, yMax: 800, yStep: 100 }
+      ];
+      const cfg = randChoice(validConfigs);
+
+      return finalizeTaskChoices({
+        challengeType: 'intersection',
+        badge: 'Utmaning 3/4 · Grafisk skärningspunkt (C/A-nivå)',
+        fnName: 'f', varChar: 'x',
+        answerMode: 'solve_x',
+        fn: (x) => cfg.k * x + cfg.m,
+        fn2: (x) => cfg.c * Math.pow(cfg.a, x),
+        xMin: 0, xMax: 4, yMin: 0, yMax: cfg.yMax,
+        xStep: 1, yStep: cfg.yStep,
+        highlightPoints: [[cfg.xInt, cfg.yInt]],
+        prompt: `Koordinatsystemet visar den linjära funktionen ${mSpan(formatLinearHtml(cfg.k, cfg.m, 'f', 'x'))} (blå) och exponentialfunktionen ${mSpan(formatExpHtml(cfg.c, cfg.a, 'g', 'x'))} (gul).<br/>Bestäm ${mSpan('x')}-koordinaten där ${mSpan('f(x) = g(x)')} och avgör vilken funktion som har störst värde efter skärningspunkten.`,
+        inputLabel: `Skriv hela svaret som ${mSpan('x = ...')}:`,
+        exampleNotation: `x = ${cfg.xInt}`,
+        exactVal: cfg.xInt,
+        choiceQuestion: `Vilken funktion har störst värde när ${mSpan(`x &gt; ${cfg.xInt}`)}?`,
+        choiceOptions: [
+          { id: 'g', label: `Exponentialfunktionen g(x) växer snabbare och ligger över f(x).` },
+          { id: 'f', label: `Den linjära funktionen f(x) växer snabbare och ligger över g(x).` }
+        ],
+        correctChoiceId: 'g',
+        hints: [
+          `<strong>Ledtråd 1:</strong> Leta upp skärningspunkten där den blå linjen och den gula kurvan möts. Du kan dra hjälplinjerna i grafen dit.`,
+          `<strong>Ledtråd 2:</strong> Kurvorna skär varandra i punkten ${mSpan(`(${cfg.xInt}, ${fmtNum(cfg.yInt)})`)}, alltså då ${mSpan(`x = ${cfg.xInt}`)}. Efter skärningspunkten drar exponentialfunktionen ${mSpan('g(x)')} ifrån uppåt.`
+        ],
+        explain: `Skärningspunkten är ${mSpan(`(${cfg.xInt}, ${fmtNum(cfg.yInt)})`)}, dvs. ${mSpan(`x = ${cfg.xInt}`)}. För ${mSpan(`x &gt; ${cfg.xInt}`)} ligger den gula exponentialkurvan ${mSpan('g(x)')} över den blå linjen ${mSpan('f(x)')}.`
+      });
+    }
+
+    function buildChallenge4_PercentageTrap() {
+      const scenarios = [
+        () => {
+          const finalVal = 960;
+          return {
+            prompt: `En aktie kostar ${mSpan('1 000 kr')}. Första året <strong>ökar</strong> värdet med ${mSpan('20 %')}, och andra året <strong>minskar</strong> värdet med ${mSpan('20 %')}.<br/>En elev påstår: <em>”Eftersom +20 % och −20 % tar ut varandra är aktien värd 1 000 kr igen.”</em><br/>Beräkna aktiens verkliga värde efter 2 år och välj den bästa förklaringen.`,
+            inputLabel: `Aktiens verkliga värde efter 2 år (kr):`,
+            exactVal: finalVal,
+            unitAliases: ['kr', 'kronor'],
+            choiceQuestion: `Varför stämmer inte elevens påstående?`,
+            choiceOptions: [
+              {
+                id: 'correct',
+                label: `Differensen i kr är inte konstant: 20 % minskning på 1 200 kr ger 960 kr.`
+              },
+              {
+                id: 'wrong1',
+                label: `Förändringsfaktorerna ska adderas ihop: 1,20 + 0,80 = 2,00.`
+              }
+            ],
+            correctChoiceId: 'correct',
+            hints: [
+              `<strong>Ledtråd 1:</strong> Räkna ut värdet efter år 1 med förändringsfaktorn ${mSpan('1,20')}: ${mSpan('1 000 · 1,20 = 1 200 kr')}.`,
+              `<strong>Ledtråd 2:</strong> Under år 2 sker minskningen med ${mSpan('20 %')} (förändringsfaktor ${mSpan('0,80')}) utifrån det nya värdet ${mSpan('1 200 kr')}: ${mSpan('1 200 · 0,80 = 960 kr')}.`
+            ],
+            explain: `Efter år 1 är värdet ${mSpan('1 000 · 1,20 = 1 200 kr')}. Efter år 2 är värdet ${mSpan('1 200 · 0,80 = 960 kr')}. Eftersom procenten räknas på olika baser är förändringen i kronor inte konstant.`
+          };
+        },
+        () => {
+          const finalVal = 1620;
+          return {
+            prompt: `En jacka kostar ${mSpan('2 000 kr')}. På rean sänks priset först med ${mSpan('10 %')}, och veckan därpå sänks det nya priset med ytterligare ${mSpan('10 %')}.<br/>En elev räknar linjärt: <em>”10 % av 2 000 kr är 200 kr, så priset minskar med 200 + 200 = 400 kr till 1 600 kr.”</em><br/>Beräkna det verkliga slutpriset och välj varför elevens metod inte stämmer.`,
+            inputLabel: `Verkligt slutpris (kr):`,
+            exactVal: finalVal,
+            unitAliases: ['kr', 'kronor'],
+            choiceQuestion: `Varför blir slutpriset inte 1 600 kr?`,
+            choiceOptions: [
+              {
+                id: 'correct',
+                label: `Andra sänkningen är 10 % av 1 800 kr (−180 kr), vilket ger 1 620 kr.`
+              },
+              {
+                id: 'wrong1',
+                label: `Man ska multiplicera startpriset med 0,10² i stället för 0,90².`
+              }
+            ],
+            correctChoiceId: 'correct',
+            hints: [
+              `<strong>Ledtråd 1:</strong> Efter första sänkningen med ${mSpan('10 %')} är priset ${mSpan('2 000 · 0,90 = 1 800 kr')}.`,
+              `<strong>Ledtråd 2:</strong> Andra sänkningen är ${mSpan('10 %')} av ${mSpan('1 800 kr')}: ${mSpan('1 800 · 0,90 = 1 620 kr')}.`
+            ],
+            explain: `Priset minskar exponentiellt med förändringsfaktorn ${mSpan('0,90')} per steg: ${mSpan('2 000 · 0,90<sup>2</sup> = 1 620 kr')}. Differensen i kronor är först ${mSpan('−200 kr')} och sedan ${mSpan('−180 kr')} (inte konstant).`
+          };
+        }
+      ];
+      const sc = randChoice(scenarios)();
+      return finalizeTaskChoices({
+        challengeType: 'percentage_trap',
+        badge: 'Utmaning 4/4 · Rimlighet & procentfälla (C/A-nivå)',
+        fnName: 'f', varChar: 'x',
+        ...sc
+      });
+    }
+
+    function generatePhase4Deck() {
+      return [
+        buildChallenge4_PercentageTrap(),
+        buildChallenge3_Intersection(),
+        buildChallenge2_TableGaps(),
+        buildChallenge1_ReverseGraph()
+      ];
+    }
+
+    function generatePhase4Task() {
+      if (state.phase4Deck.length === 0) {
+        state.phase4Deck = generatePhase4Deck();
+      }
+      return state.phase4Deck.pop();
+    }
+
+    // =========================================================
+    // 7. SVG COORDINATE GRID & DRAGGABLE GUIDE LINES
+    // =========================================================
+    function renderCoordinateGraph(t) {
+      const W = 500;
+      const H = 265;
+      const padL = 52;
+      const padR = 22;
+      const padT = 18;
+      const padB = 36;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const xMin = t.xMin ?? 0;
+      const xMax = t.xMax ?? 5;
+      const yMin = t.yMin ?? 0;
+      const yMax = t.yMax ?? 10;
+      const xStep = t.xStep ?? 1;
+      const yStep = t.yStep ?? 1;
+
+      const toSvgX = (x) => padL + ((x - xMin) / (xMax - xMin)) * plotW;
+      const toSvgY = (y) => padT + plotH - ((y - yMin) / (yMax - yMin)) * plotH;
+
+      let gridLines = '';
+      for (let x = xMin; x <= xMax + 1e-6; x += xStep) {
+        const rx = Math.round(x * 100) / 100;
+        const sx = toSvgX(rx);
+        const isAxis = Math.abs(rx) < 1e-6;
+        gridLines += `<line x1="${sx}" y1="${padT}" x2="${sx}" y2="${padT + plotH}" stroke="${isAxis ? 'var(--grid-axis)' : 'var(--grid-major)'}" stroke-width="${isAxis ? 2 : 1}" />`;
+        gridLines += `<text x="${sx}" y="${padT + plotH + 15}" text-anchor="middle" fill="var(--grid-text)" font-size="11" class="mono">${fmtNum(rx)}</text>`;
+      }
+
+      for (let y = yMin; y <= yMax + 1e-6; y += yStep) {
+        const ry = Math.round(y * 100) / 100;
+        const sy = toSvgY(ry);
+        const isAxis = Math.abs(ry) < 1e-6;
+        gridLines += `<line x1="${padL}" y1="${sy}" x2="${padL + plotW}" y2="${sy}" stroke="${isAxis ? 'var(--grid-axis)' : 'var(--grid-major)'}" stroke-width="${isAxis ? 2 : 1}" />`;
+        gridLines += `<text x="${padL - 8}" y="${sy + 4}" text-anchor="end" fill="var(--grid-text)" font-size="11" class="mono">${fmtNum(ry)}</text>`;
+      }
+
+      let pathD = '';
+      const samples = 80;
+      for (let i = 0; i <= samples; i++) {
+        const xv = xMin + (i / samples) * (xMax - xMin);
+        const yv = t.fn(xv);
+        if (yv < yMin - (yMax - yMin) * 0.2 || yv > yMax + (yMax - yMin) * 0.2) continue;
+        const sx = toSvgX(xv);
+        const sy = toSvgY(yv);
+        pathD += (pathD === '' ? `M ${sx} ${sy}` : ` L ${sx} ${sy}`);
+      }
+
+      let pathD2 = '';
+      if (typeof t.fn2 === 'function') {
+        for (let i = 0; i <= samples; i++) {
+          const xv = xMin + (i / samples) * (xMax - xMin);
+          const yv = t.fn2(xv);
+          if (yv < yMin - (yMax - yMin) * 0.2 || yv > yMax + (yMax - yMin) * 0.2) continue;
+          const sx = toSvgX(xv);
+          const sy = toSvgY(yv);
+          pathD2 += (pathD2 === '' ? `M ${sx} ${sy}` : ` L ${sx} ${sy}`);
+        }
+      }
+
+      // Highlighted points ONLY appear when explicitly provided (Fas 4)
+      let ptsHtml = '';
+      if (Array.isArray(t.highlightPoints)) {
+        ptsHtml = t.highlightPoints.map(([px, py]) => {
+          const sx = toSvgX(px);
+          const sy = toSvgY(py);
+          return `
+            <circle cx="${sx}" cy="${sy}" r="5" fill="var(--curve-f)" stroke="var(--bg-surface)" stroke-width="2" />
+            <g transform="translate(${Math.min(W - 76, sx + 8)}, ${Math.max(padT + 14, sy - 10)})">
+              <rect x="-4" y="-12" width="74" height="17" rx="4" fill="var(--bg-surface)" stroke="var(--border-subtle)" stroke-width="1" />
+              <text x="33" y="0" text-anchor="middle" fill="var(--text-primary)" font-size="10.5" font-weight="700" class="mono">(${fmtNum(px)}; ${fmtNum(py)})</text>
+            </g>
+          `;
+        }).join('');
+      }
+
+      let guidesSvg = '';
+      let guideControls = '';
+      if (state.currentPhase >= 2) {
+        const gx = Math.max(xMin, Math.min(xMax, state.guideX));
+        const gy = Math.max(yMin, Math.min(yMax, state.guideY));
+        const sgx = toSvgX(gx);
+        const sgy = toSvgY(gy);
+
+        if (state.guideXVisible) {
+          guidesSvg += `
+            <line x1="${sgx}" y1="${padT}" x2="${sgx}" y2="${padT + plotH}" stroke="var(--guide-line)" stroke-width="2" stroke-dasharray="5,4" />
+            <g class="guide-handle" onpointerdown="startGuideDrag(event, 'x')">
+              <rect x="${sgx - 24}" y="${padT - 16}" width="48" height="17" rx="5" fill="var(--guide-pill)" />
+              <text x="${sgx}" y="${padT - 4}" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700" class="mono">x=${fmtNum(gx)}</text>
+            </g>
+          `;
+        }
+        if (state.guideYVisible) {
+          guidesSvg += `
+            <line x1="${padL}" y1="${sgy}" x2="${padL + plotW}" y2="${sgy}" stroke="var(--guide-line)" stroke-width="2" stroke-dasharray="5,4" />
+            <g class="guide-handle" onpointerdown="startGuideDrag(event, 'y')">
+              <rect x="${padL + plotW - 58}" y="${sgy - 10}" width="58" height="18" rx="5" fill="var(--guide-pill)" />
+              <text x="${padL + plotW - 29}" y="${sgy + 2}" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700" class="mono">y=${fmtNum(gy)}</text>
+            </g>
+          `;
+        }
+
+        guideControls = `
+          <div class="flex flex-wrap items-center justify-between gap-1.5 mt-1.5 text-[11px]">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="toggleGuideLine('x')"
+                      class="px-2 py-0.5 rounded-lg font-semibold border transition"
+                      style="${state.guideXVisible ? 'background: var(--accent-primary-bg); border-color: var(--accent-primary); color: var(--accent-primary);' : 'background: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-secondary);'}">
+                ${state.guideXVisible ? '✓' : '+'} Lodrät linje (x)
+              </button>
+              <button type="button" onclick="toggleGuideLine('y')"
+                      class="px-2 py-0.5 rounded-lg font-semibold border transition"
+                      style="${state.guideYVisible ? 'background: var(--accent-primary-bg); border-color: var(--accent-primary); color: var(--accent-primary);' : 'background: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-secondary);'}">
+                ${state.guideYVisible ? '✓' : '+'} Vågrät linje (y)
+              </button>
+            </div>
+            <span style="color: var(--text-muted);">Dra i etiketterna i grafen</span>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="rounded-xl p-2.5 elevated-card">
+          <svg id="coordSvg" viewBox="0 0 ${W} ${H}" class="w-full max-h-[245px] h-auto rounded-lg select-none"
+               style="background-color: var(--grid-bg); border: 1px solid var(--border-subtle);"
+               data-xmin="${xMin}" data-xmax="${xMax}" data-ymin="${yMin}" data-ymax="${yMax}"
+               data-padl="${padL}" data-padr="${padR}" data-padt="${padT}" data-padb="${padB}">
+            <defs>
+              <clipPath id="plotClip">
+                <rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" />
+              </clipPath>
+            </defs>
+            ${gridLines}
+            <g clip-path="url(#plotClip)">
+              <path d="${pathD}" fill="none" stroke="var(--curve-f)" stroke-width="3" stroke-linecap="round" />
+              ${pathD2 ? `<path d="${pathD2}" fill="none" stroke="var(--curve-g)" stroke-width="3" stroke-linecap="round" />` : ''}
+            </g>
+            ${ptsHtml}
+            ${guidesSvg}
+            <text x="${padL + plotW}" y="${padT + plotH + 29}" text-anchor="end" fill="var(--text-muted)" font-size="11" font-weight="600">${t.varChar || 'x'}</text>
+            <text x="${padL - 8}" y="${padT - 5}" text-anchor="end" fill="var(--text-muted)" font-size="11" font-weight="600">y</text>
+          </svg>
+          ${guideControls}
+        </div>
+      `;
+    }
+
+    function toggleGuideLine(axis) {
+      const t = state.task;
+      if (!t) return;
+      if (axis === 'x') {
+        state.guideXVisible = !state.guideXVisible;
+        if (state.guideXVisible && state.guideX === 0) {
+          state.guideX = Math.round(((t.xMin ?? 0) + (t.xMax ?? 4)) / 2);
+        }
+      } else {
+        state.guideYVisible = !state.guideYVisible;
+        if (state.guideYVisible && state.guideY === 0) {
+          state.guideY = Math.round(((t.yMin ?? 0) + (t.yMax ?? 10)) / 2);
+        }
+      }
+      renderWorkspace();
+    }
+
+    let draggingAxis = null;
+    function startGuideDrag(e, axis) {
+      e.preventDefault();
+      draggingAxis = axis;
+      window.addEventListener('pointermove', onGuideDragMove);
+      window.addEventListener('pointerup', onGuideDragEnd);
+    }
+
+    function onGuideDragMove(e) {
+      if (!draggingAxis || !state.task) return;
+      const svg = document.getElementById('coordSvg');
+      if (!svg) return;
+      const rect = svg.getBoundingClientRect();
+      const xMin = Number(svg.dataset.xmin);
+      const xMax = Number(svg.dataset.xmax);
+      const yMin = Number(svg.dataset.ymin);
+      const yMax = Number(svg.dataset.ymax);
+      const padL = Number(svg.dataset.padl);
+      const padR = Number(svg.dataset.padr);
+      const padT = Number(svg.dataset.padt);
+      const padB = Number(svg.dataset.padb);
+
+      const svgX = ((e.clientX - rect.left) / rect.width) * 500;
+      const svgY = ((e.clientY - rect.top) / rect.height) * 265;
+      const plotW = 500 - padL - padR;
+      const plotH = 265 - padT - padB;
+
+      if (draggingAxis === 'x') {
+        const rawX = xMin + ((svgX - padL) / plotW) * (xMax - xMin);
+        const snapped = Math.round(rawX * 4) / 4;
+        state.guideX = Math.max(xMin, Math.min(xMax, snapped));
+      } else {
+        const rawY = yMin + ((padT + plotH - svgY) / plotH) * (yMax - yMin);
+        const step = (state.task.yStep || 100) / 4;
+        const snapped = Math.round(rawY / step) * step;
+        state.guideY = Math.max(yMin, Math.min(yMax, snapped));
+      }
+      renderWorkspace();
+    }
+
+    function onGuideDragEnd() {
+      draggingAxis = null;
+      window.removeEventListener('pointermove', onGuideDragMove);
+      window.removeEventListener('pointerup', onGuideDragEnd);
+    }
+
+    // =========================================================
+    // 8. SHARED UI COMPONENTS (TABLES, ROUNDING HELPER, SNABBKNAPPAR + EDITOR)
+    // =========================================================
+    function renderValueTableHtml(xs, ys, varChar = 'x', fnName = 'f') {
+      return `
+        <div class="overflow-x-auto rounded-xl elevated-card p-2.5">
+          <table class="w-full text-center border-collapse mono text-xs sm:text-sm">
+            <tbody>
+              <tr class="border-b" style="border-color: var(--border-subtle);">
+                <th class="py-1.5 px-3 text-left font-bold" style="color: var(--text-muted);">${varChar}</th>
+                ${xs.map(x => `<td class="py-1.5 px-3 font-bold">${fmtNum(x)}</td>`).join('')}
+              </tr>
+              <tr>
+                <th class="py-1.5 px-3 text-left font-bold" style="color: var(--accent-primary);">${fnName}(${varChar})</th>
+                ${ys.map(y => `<td class="py-1.5 px-3 font-semibold">${fmtNum(y)}</td>`).join('')}
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderInlineRoundingBox(unroundedVal, requiredDecimals) {
+      const targetStr = requiredDecimals === 0
+        ? 'heltal (titta på 1:a decimalen / tiondelssiffran)'
+        : `${requiredDecimals} decimal${requiredDecimals > 1 ? 'er' : ''} (titta på ${requiredDecimals + 1}:a decimalen)`;
+      return `
+        <div class="rounded-xl p-2.5 text-xs flex flex-wrap items-center justify-between gap-2 animate-in"
+             style="background-color: var(--accent-amber-bg); border: 1px solid var(--accent-amber);">
+          <div style="color: var(--text-primary);">
+            <strong>🎯 Avrundningsstöd:</strong> Avrunda till <strong>${targetStr}</strong>.
+            ${Number.isFinite(unroundedVal) ? `<br/><span>Exakt beräknat värde: <span class="mono font-bold">${fmtNum(Math.round(unroundedVal * 1000) / 1000)}</span> (0–4 → nedåt, 5–9 → uppåt).</span>` : ''}
+          </div>
+          <button type="button" onclick="openPositionModal(${Number.isFinite(unroundedVal) ? unroundedVal : 'null'})"
+                  class="px-2.5 py-1 rounded-lg text-xs font-bold surface-card hover:opacity-85 shrink-0"
+                  style="color: var(--accent-primary);">
+            📊 Visa i Positionssystemet
+          </button>
+        </div>
+      `;
+    }
+
+    // Snabbknappar placed directly ABOVE the answer box, using ^ (never x^n), NO placeholders
+    function renderMathEditorBlock(labelHtml, disabled = false, fnName = 'f', varChar = 'x') {
+      const chips = `
+        <div class="flex flex-wrap items-center gap-1 pb-0.5">
+          <button type="button" onclick="insertSnippet('${fnName}() = ')" class="px-2 py-0.5 rounded text-xs mono font-semibold elevated-card hover:opacity-80" title="Infoga funktionsnotering">${fnName}() =</button>
+          <button type="button" onclick="insertSnippet('${varChar} = ')" class="px-2 py-0.5 rounded text-xs mono font-semibold elevated-card hover:opacity-80">${varChar} =</button>
+          <button type="button" onclick="insertSnippet('${varChar}')" class="px-2 py-0.5 rounded text-xs mono font-semibold elevated-card hover:opacity-80">${varChar}</button>
+          <button type="button" onclick="insertSnippet(' = ')" class="px-2 py-0.5 rounded text-xs mono font-semibold elevated-card hover:opacity-80">=</button>
+          <button type="button" onclick="insertSnippet(' · ')" class="px-2 py-0.5 rounded text-xs mono font-semibold elevated-card hover:opacity-80">·</button>
+          <button type="button" onclick="insertSnippet(' + ')" class="px-2 py-0.5 rounded text-xs mono font-semibold elevated-card hover:opacity-80">+</button>
+          <button type="button" onclick="insertSnippet(' − ')" class="px-2 py-0.5 rounded text-xs mono font-semibold elevated-card hover:opacity-80">−</button>
+          <button type="button" id="supToggleBtn" onclick="toggleSuperscriptMode()" class="px-2 py-0.5 rounded text-xs mono font-bold elevated-card hover:opacity-80" title="Exponent (^)">^</button>
+        </div>
+      `;
+
+      return `
+        <div class="space-y-1">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <label class="text-xs sm:text-sm font-semibold" style="color: var(--text-primary);">${labelHtml}</label>
+            <span id="supModeIndicator" class="hidden text-[11px] font-bold px-2 py-0.5 rounded mono"
+                  style="background: var(--accent-primary-bg); color: var(--accent-primary);">
+              Exponentläge (mellanslag / → för normal rad)
+            </span>
+          </div>
+          ${!disabled ? chips : ''}
+          <div id="mathEditor"
+               contenteditable="${disabled ? 'false' : 'true'}"
+               data-disabled="${disabled ? 'true' : 'false'}"
+               oninput="syncEditorStateFromDom('mathEditor')"
+               onkeydown="handleEditorKeyDown(event, 'mathEditor')"
+               onmouseup="syncEditorStateFromDom('mathEditor')"
+               class="math-editor px-3 py-2 rounded-xl text-base font-semibold">${state.editorHtml}</div>
+        </div>
+      `;
+    }
+
+    function renderFeedbackBanner() {
+      if (!state.feedback) return '';
+      const isOk = state.feedback.type === 'success';
+      const isWarn = state.feedback.type === 'warning';
+      const bg = isOk ? 'var(--accent-emerald-bg)' : (isWarn ? 'var(--accent-amber-bg)' : 'var(--accent-rose-bg)');
+      const border = isOk ? 'var(--accent-emerald)' : (isWarn ? 'var(--accent-amber)' : 'var(--accent-rose)');
+      const icon = isOk ? '✅' : (isWarn ? '💡' : '❌');
+
+      return `
+        <div class="rounded-xl p-2.5 text-xs sm:text-sm leading-snug animate-in flex items-start gap-2"
+             style="background-color: ${bg}; border: 1.5px solid ${border}; color: var(--text-primary);">
+          <span class="text-sm shrink-0 mt-0.5">${icon}</span>
+          <div>${state.feedback.html}</div>
+        </div>
+      `;
+    }
+
+    function renderInterpretationCard(t) {
+      if (!state.awaitingInterpretation || !t.interpretationQuestion) return '';
+      return `
+        <div class="rounded-xl p-3 elevated-card space-y-2 animate-in" style="border-color: var(--accent-primary-border);">
+          <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-primary);">
+            Följdfråga · Tolkning av svaret
+          </div>
+          <p class="text-xs sm:text-sm font-semibold">${t.interpretationQuestion}</p>
+          <div class="space-y-1.5">
+            ${t.interpretationOptions.map((opt, idx) => {
+              const selected = state.interpretationSelectedIdx === idx;
+              const isCorrect = idx === t.correctInterpretationIdx;
+              let extraStyle = '';
+              if (state.interpretationDone && isCorrect) {
+                extraStyle = 'background: var(--accent-emerald-bg); border-color: var(--accent-emerald);';
+              } else if (selected && !isCorrect) {
+                extraStyle = 'background: var(--accent-rose-bg); border-color: var(--accent-rose);';
+              }
+              return `
+                <button type="button"
+                        ${state.interpretationDone ? 'disabled' : ''}
+                        onclick="selectInterpretation(${idx})"
+                        class="w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm btn-neutral flex items-center gap-2"
+                        style="${extraStyle}">
+                  <span class="mono font-bold text-xs px-1.5 py-0.5 rounded surface-card shrink-0">${idx + 1}</span>
+                  <span>${opt}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // 9. NAVIGATION, TASK LOADING & RENDERING
+    // =========================================================
+    function renderPhaseTabs() {
+      const container = document.getElementById('phaseTabs');
+      container.innerHTML = PHASES.map(p => {
+        const unlocked = state.unlockedPhases[p.id];
+        const active = state.currentPhase === p.id;
+        const isComplete = state.progress[p.id] >= p.target;
+
+        return `
+          <button type="button"
+                  onclick="switchPhase(${p.id})"
+                  ${!unlocked ? 'disabled' : ''}
+                  class="rounded-full px-3 py-1.5 text-center text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 border ${!unlocked ? 'opacity-50 cursor-not-allowed' : 'hover:opacity-95'}"
+                  style="${active
+                    ? 'background-color: #0284c7; border-color: #0284c7; color: #ffffff; box-shadow: 0 0 0 2px var(--accent-primary-bg);'
+                    : (isComplete
+                      ? 'background-color: var(--accent-emerald-bg); border-color: var(--accent-emerald); color: var(--accent-emerald);'
+                      : 'background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-primary);')}">
+            <span>${!unlocked ? '🔒' : (isComplete ? '✓' : '')}</span>
+            <span class="truncate">${p.title}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderActivePhaseHeader(t, pId) {
+      const pObj = PHASES.find(p => p.id === pId);
+      const currentNum = Math.min(state.progress[pId] + (state.taskSolved ? 0 : 1), pObj.target);
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b" style="border-color: var(--border-subtle);">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full text-white bg-sky-600">
+              ${pObj.title}
+            </span>
+            <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-lg"
+                  style="background: var(--accent-primary-bg); color: var(--accent-primary);">
+              ${t.badge}
+            </span>
+          </div>
+          <span class="mono text-xs font-semibold px-2 py-0.5 rounded elevated-card" style="color: var(--text-secondary);">
+            Uppgift ${currentNum} av ${pObj.target}
+          </span>
+        </div>
+      `;
+    }
+
+    function switchPhase(phaseId) {
+      if (!state.unlockedPhases[phaseId]) return;
+      state.currentPhase = phaseId;
+      loadNewTask();
+      renderPhaseTabs();
+      renderWorkspace();
+    }
+
+    function loadNewTask() {
+      state.editorHtml = '';
+      state.isSuperscriptMode = false;
+      state.activeEditorId = 'mathEditor';
+      state.phase1Answered = false;
+      state.phase1Choice = null;
+      state.guidedStep = 1;
+      state.guidedConfirmedModel = null;
+      state.guidedParam1Val = null;
+      state.guidedParam2Val = null;
+      state.subPart = null;
+      state.partADone = false;
+      state.awaitingInterpretation = false;
+      state.interpretationDone = false;
+      state.interpretationSelectedIdx = null;
+      state.binaryChoiceSelected = null;
+      state.showRoundingHelpOnError = false;
+      state.gap1Val = '';
+      state.gap3Val = '';
+      state.hintLevel = 0;
+      state.showFindAGuide = false;
+      state.taskSolved = false;
+      state.feedback = null;
+      state.guideXVisible = false;
+      state.guideYVisible = false;
+      state.guideX = 0;
+      state.guideY = 0;
+
+      if (state.currentPhase === 1) {
+        state.task = generatePhase1Task();
+      } else if (state.currentPhase === 2) {
+        state.task = generatePhase2Task();
+        if (state.task.partB) state.subPart = 'a';
+      } else if (state.currentPhase === 3) {
+        state.task = generatePhase3Task();
+        if (state.task.partB) state.subPart = 'a';
+      } else {
+        state.task = generatePhase4Task();
+        if (state.task.partB) state.subPart = 'a';
+      }
+    }
+
+    // Sequential Phase Unlocking: 1 -> 2 -> 3 -> 4
+    function markCurrentTaskSolved() {
+      if (state.taskSolved) return;
+      state.taskSolved = true;
+      const pId = state.currentPhase;
+      state.progress[pId] += 1;
+
+      if (pId === 3) {
+        state.phase3ConsecutiveErrors = 0;
+      }
+
+      const target = PHASES.find(p => p.id === pId).target;
+      if (state.progress[pId] >= target && pId < 4) {
+        state.unlockedPhases[pId + 1] = true;
+      }
+      renderPhaseTabs();
+    }
+
+    function renderWorkspace() {
+      const ws = document.getElementById('workspace');
+      const pObj = PHASES.find(p => p.id === state.currentPhase);
+      const isPhaseJustFinished = state.taskSolved && state.progress[state.currentPhase] === pObj.target && !state.completedCelebrated[state.currentPhase];
+
+      if (isPhaseJustFinished) {
+        state.completedCelebrated[state.currentPhase] = true;
+        const nextPhase = state.currentPhase < 4 ? state.currentPhase + 1 : null;
+        const nextTitle = nextPhase ? PHASES.find(p => p.id === nextPhase).title : '';
+        ws.innerHTML = `
+          <div class="my-auto text-center max-w-lg mx-auto py-6 space-y-3 animate-in">
+            <div class="text-4xl">🎉</div>
+            <h2 class="text-xl font-bold">Snyggt jobbat! ${pObj.title} är avklarad!</h2>
+            <p class="text-sm" style="color: var(--text-secondary);">
+              Du har klarat alla ${pObj.target} uppgifter i den här fasen.
+              ${nextPhase ? `<br/><strong>${nextTitle}</strong> är nu upplåst!` : ''}
+            </p>
+            <div class="flex flex-wrap justify-center gap-3 pt-2">
+              ${nextPhase ? `
+                <button type="button" onclick="switchPhase(${nextPhase})"
+                        class="px-5 py-2 rounded-xl text-sm font-bold text-white bg-sky-600 hover:bg-sky-500 transition">
+                  Gå vidare till ${nextTitle} →
+                </button>
+              ` : ''}
+              <button type="button" onclick="loadNewTask(); renderWorkspace();"
+                      class="px-4 py-2 rounded-xl text-sm font-semibold elevated-card hover:opacity-85">
+                Fortsätt öva i denna fas
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.currentPhase === 1) {
+        ws.innerHTML = renderPhase1Workspace();
+      } else if (state.currentPhase === 2) {
+        ws.innerHTML = renderPhase2Workspace();
+      } else if (state.currentPhase === 3) {
+        ws.innerHTML = renderPhase3Workspace();
+      } else {
+        ws.innerHTML = renderPhase4Workspace();
+      }
+
+      if (!state.taskSolved && !state.awaitingInterpretation && state.currentPhase >= 2) {
+        setTimeout(() => {
+          const ed = document.getElementById('mathEditor');
+          if (ed && ed.getAttribute('contenteditable') === 'true') {
+            ed.focus();
+          }
+        }, 20);
+      }
+    }
+
+    // =========================================================
+    // 10. PHASE 1 WORKSPACE & LOGIC (TWO-COLUMN ON CHROMEBOOK)
+    // =========================================================
+    function renderPhase1Workspace() {
+      const t = state.task;
+      let stimulusHtml = '';
+      if (t.rep === 'graph') {
+        stimulusHtml = renderCoordinateGraph(t);
+      } else if (t.rep === 'formula') {
+        stimulusHtml = `
+          <div class="rounded-xl p-5 elevated-card text-center">
+            <div class="text-xs uppercase tracking-wider font-semibold mb-1.5" style="color: var(--text-muted);">Funktionsuttryck</div>
+            <div class="mono text-2xl sm:text-3xl font-bold" style="color: var(--accent-primary);">${t.formulaHtml}</div>
+          </div>
+        `;
+      } else if (t.rep === 'table') {
+        stimulusHtml = renderValueTableHtml(t.xs, t.ys, 'x', 'f');
+      } else {
+        stimulusHtml = `
+          <div class="rounded-xl p-4 elevated-card text-sm sm:text-base leading-relaxed">
+            ${t.text}
+          </div>
+        `;
+      }
+
+      const linSelected = state.phase1Choice === 'linear';
+      const expSelected = state.phase1Choice === 'exponential';
+
+      return `
+        <div class="space-y-3 animate-in">
+          ${renderActivePhaseHeader(t, 1)}
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+            <div>${stimulusHtml}</div>
+
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-sm sm:text-base font-bold">Vilken typ av funktion visas här?</h2>
+                <span class="text-[11px] hidden lg:inline" style="color: var(--text-muted);">Snabbval: <kbd class="px-1 rounded elevated-card mono">1</kbd> / <kbd class="px-1 rounded elevated-card mono">2</kbd></span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button type="button"
+                        onclick="answerPhase1('linear')"
+                        ${state.phase1Answered ? 'disabled' : ''}
+                        class="p-3.5 rounded-xl text-left btn-neutral ${linSelected ? 'btn-neutral-selected' : ''}">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="font-bold text-sm sm:text-base" style="color: var(--accent-amber);">Linjär funktion</span>
+                    <span class="mono text-xs px-1.5 py-0.5 rounded surface-card">1</span>
+                  </div>
+                  <div class="mono text-sm font-bold" style="color: var(--text-primary);">f(x) = kx + m</div>
+                  <div class="text-xs mt-1" style="color: var(--text-muted);">Konstant differens (+ / −)</div>
+                </button>
+
+                <button type="button"
+                        onclick="answerPhase1('exponential')"
+                        ${state.phase1Answered ? 'disabled' : ''}
+                        class="p-3.5 rounded-xl text-left btn-neutral ${expSelected ? 'btn-neutral-selected' : ''}">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="font-bold text-sm sm:text-base" style="color: var(--accent-primary);">Exponentialfunktion</span>
+                    <span class="mono text-xs px-1.5 py-0.5 rounded surface-card">2</span>
+                  </div>
+                  <div class="mono text-sm font-bold" style="color: var(--text-primary);">f(x) = C · a<sup>x</sup></div>
+                  <div class="text-xs mt-1" style="color: var(--text-muted);">Konstant faktor (·)</div>
+                </button>
+              </div>
+
+              ${renderFeedbackBanner()}
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2.5 mt-3 border-t flex justify-end" style="border-color: var(--border-subtle);">
+          ${state.phase1Answered ? `
+            <button type="button" onclick="loadNewTask(); renderWorkspace();"
+                    class="px-5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-sky-600 hover:bg-sky-500 transition">
+              Nästa uppgift →
+            </button>
+          ` : `<span class="text-xs" style="color: var(--text-muted);">Välj ett alternativ ovan för att svara direkt.</span>`}
+        </div>
+      `;
+    }
+
+    function answerPhase1(choice) {
+      if (state.phase1Answered) return;
+      const t = state.task;
+      state.phase1Answered = true;
+      state.phase1Choice = choice;
+
+      if (choice === t.modelType) {
+        state.feedback = { type: 'success', html: `<strong>Rätt!</strong> ${t.explain}` };
+        markCurrentTaskSolved();
+      } else {
+        const diffNote = t.modelType === 'exponential'
+          ? `Titta på hur ${mSpan('y')}-värdena förändras när ${mSpan('x')} ökar med 1 steg: skillnaden (differensen) mellan ${mSpan('y')}-värdena är <strong>inte konstant</strong> — den växer eller minskar för varje steg. Då är sambandet <strong>exponentiellt</strong> (konstant förändringsfaktor ${mSpan('a')}), inte linjärt.`
+          : `Titta på hur ${mSpan('y')}-värdena förändras när ${mSpan('x')} ökar med 1 steg: skillnaden (differensen) mellan ${mSpan('y')}-värdena är <strong>konstant</strong> (lika stor ökning eller minskning varje gång). Då är sambandet <strong>linjärt</strong> (${mSpan('k')}-värdet), inte exponentiellt.`;
+        state.feedback = { type: 'error', html: `<strong>Inte riktigt.</strong> ${diffNote}<br/>${t.explain}` };
+      }
+      renderWorkspace();
+    }
+
+    // =========================================================
+    // 11. PHASE 2: GUIDAD WORKSPACE & LOGIC
+    //     - Steg 1: Prominent f(x)=kx+m & f(x)=C·a^x under model names
+    //     - Steg 2a & Steg 2b: One question at a time
+    // =========================================================
+    function renderPhase2Stimulus(t) {
+      if (t.xs && t.ys) {
+        return renderValueTableHtml(t.xs, t.ys, t.varChar || 'x', t.fnName || 'f');
+      }
+      if (typeof t.fn === 'function') {
+        return renderCoordinateGraph(t);
+      }
+      if (t.formulaHtml) {
+        return `
+          <div class="rounded-xl p-3.5 elevated-card text-center">
+            <div class="text-[11px] uppercase tracking-wider font-semibold mb-1" style="color: var(--text-muted);">Given funktion</div>
+            <div class="mono text-xl sm:text-2xl font-bold" style="color: var(--accent-primary);">${t.formulaHtml}</div>
+          </div>
+        `;
+      }
+      return '';
+    }
+
+    function renderPhase2Workspace() {
+      const t = state.task;
+      const isFormulaModelTask = Boolean(t.partB);
+      const needsRoundingNow =
+        (typeof t.unroundedVal === 'number' && !isFormulaModelTask && state.guidedStep === 3) ||
+        (t.partB && typeof t.partB.unroundedVal === 'number' && state.subPart === 'b');
+
+      const activeUnrounded = t.partB && state.subPart === 'b' ? t.partB.unroundedVal : t.unroundedVal;
+      const activeDecimals = t.partB && state.subPart === 'b' ? t.partB.requiredDecimals : t.requiredDecimals;
+
+      // Steg 1: Prominent f(x) = kx + m and f(x) = C · a^x
+      const step1Html = `
+        <div class="rounded-xl p-3 elevated-card space-y-2"
+             style="${state.guidedStep === 1 ? 'border-color: var(--accent-primary-border);' : 'opacity: 0.85;'}">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent-primary);">
+              Steg 1 · Är sambandet linjärt eller exponentiellt?
+            </span>
+            ${state.guidedStep !== 1 ? `<span class="text-xs font-bold" style="color: var(--accent-emerald);">✓ ${t.modelType === 'linear' ? 'Linjärt' : 'Exponentiellt'}</span>` : ''}
+          </div>
+          ${state.guidedStep === 1 ? `
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" onclick="confirmPhase2Step1('linear')" class="p-2.5 rounded-xl text-left btn-neutral">
+                <div class="font-bold text-xs sm:text-sm" style="color: var(--accent-amber);">Linjärt</div>
+                <div class="mono text-xs sm:text-sm font-bold mt-0.5" style="color: var(--text-primary);">f(x) = kx + m</div>
+              </button>
+              <button type="button" onclick="confirmPhase2Step1('exponential')" class="p-2.5 rounded-xl text-left btn-neutral">
+                <div class="font-bold text-xs sm:text-sm" style="color: var(--accent-primary);">Exponentiellt</div>
+                <div class="mono text-xs sm:text-sm font-bold mt-0.5" style="color: var(--text-primary);">f(x) = C · a<sup>x</sup></div>
+              </button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      // Steg 2a & 2b: Sequential one-at-a-time parameter identification
+      let step2Html = '';
+      if (state.guidedStep === '2a') {
+        step2Html = `
+          <div class="rounded-xl p-3 elevated-card space-y-2 animate-in" style="border-color: var(--accent-primary-border);">
+            <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent-primary);">
+              Steg 2a · Bestäm startvärdet
+            </div>
+            <div>
+              <label class="block text-xs sm:text-sm font-semibold mb-1" style="color: var(--text-primary);">${t.param1.label}:</label>
+              <div class="flex items-center gap-2">
+                <input id="p2Param1" type="text"
+                       onkeydown="if(event.key==='Enter') checkPhase2Step2a()"
+                       class="math-input flex-1 px-3 py-1.5 rounded-xl text-sm font-bold" />
+                <button type="button" onclick="checkPhase2Step2a()"
+                        class="px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-sky-600 hover:bg-sky-500 shrink-0">
+                  Kontrollera →
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (state.guidedStep === '2b') {
+        step2Html = `
+          <div class="rounded-xl p-3 elevated-card space-y-2 animate-in" style="border-color: var(--accent-primary-border);">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold uppercase tracking-wider" style="color: var(--accent-primary);">
+                Steg 2b · Bestäm förändringen
+              </span>
+              <span class="font-semibold" style="color: var(--accent-emerald);">
+                ✓ Startvärde: ${fmtNum(t.param1.value)}
+              </span>
+            </div>
+            <div>
+              <label class="block text-xs sm:text-sm font-semibold mb-1" style="color: var(--text-primary);">${t.param2.label}:</label>
+              <div class="flex items-center gap-2">
+                <input id="p2Param2" type="text"
+                       onkeydown="if(event.key==='Enter') checkPhase2Step2b()"
+                       class="math-input flex-1 px-3 py-1.5 rounded-xl text-sm font-bold" />
+                <button type="button" onclick="checkPhase2Step2b()"
+                        class="px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-sky-600 hover:bg-sky-500 shrink-0">
+                  Kontrollera →
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (state.guidedStep === 3) {
+        step2Html = `
+          <div class="rounded-xl p-2.5 elevated-card animate-in" style="opacity: 0.85;">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent-primary);">
+                Steg 2 · Startvärde &amp; förändring
+              </span>
+              <span class="text-xs font-bold" style="color: var(--accent-emerald);">✓ Klar</span>
+            </div>
+            <p class="text-xs mt-1" style="color: var(--text-secondary);">
+              ${t.guidedStep2Summary || `${t.param1.label}: <strong>${fmtNum(t.param1.value)}</strong> · ${t.param2.label}: <strong>${fmtNum(t.param2.value)}</strong>`}
+            </p>
+          </div>
+        `;
+      }
+
+      // Steg 3: Final formula / calculation with full notation
+      let step3Html = '';
+      if (state.guidedStep === 3) {
+        const isPartB = isFormulaModelTask && state.subPart === 'b';
+        const activeLabel = isPartB ? t.partB.inputLabel : t.inputLabel;
+
+        step3Html = `
+          <div class="rounded-xl p-3 elevated-card space-y-2.5 animate-in" style="border-color: var(--accent-primary-border);">
+            <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent-primary);">
+              ${isFormulaModelTask
+                ? (state.subPart === 'a' ? 'Steg 3a · Skriv formeln' : 'Steg 3b · Beräkna / lös med din formel')
+                : 'Steg 3 · Skriv hela svaret'}
+            </div>
+            ${isPartB ? `<p class="text-xs sm:text-sm" style="color: var(--text-secondary);">${t.partB.prompt}</p>` : ''}
+            ${needsRoundingNow ? renderInlineRoundingBox(activeUnrounded, activeDecimals) : ''}
+            ${renderMathEditorBlock(activeLabel, state.taskSolved || state.awaitingInterpretation, t.fnName || 'f', t.varChar || 'x')}
+            ${!state.taskSolved && !state.awaitingInterpretation ? `
+              <div class="flex justify-end">
+                <button type="button" onclick="checkPhase2Answer()"
+                        class="px-5 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-sky-600 hover:bg-sky-500">
+                  Kontrollera svar
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="space-y-3 animate-in">
+          ${renderActivePhaseHeader(t, 2)}
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+            <div class="space-y-2.5">
+              <div class="text-sm leading-relaxed font-medium">${t.prompt}</div>
+              ${renderPhase2Stimulus(t)}
+            </div>
+
+            <div class="space-y-2.5">
+              ${step1Html}
+              ${step2Html}
+              ${step3Html}
+              ${renderInterpretationCard(t)}
+              ${renderFeedbackBanner()}
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2.5 mt-3 border-t flex justify-end" style="border-color: var(--border-subtle);">
+          ${state.taskSolved ? `
+            <button type="button" onclick="loadNewTask(); renderWorkspace();"
+                    class="px-5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-sky-600 hover:bg-sky-500 transition">
+              Nästa uppgift →
+            </button>
+          ` : `<span class="text-xs" style="color: var(--text-muted);">Följ stegen ovan för att lösa uppgiften.</span>`}
+        </div>
+      `;
+    }
+
+    function confirmPhase2Step1(choice) {
+      const t = state.task;
+      if (choice === t.modelType) {
+        state.guidedConfirmedModel = choice;
+        state.guidedStep = '2a';
+        state.feedback = null;
+        renderWorkspace();
+        setTimeout(() => document.getElementById('p2Param1')?.focus(), 20);
+      } else {
+        const diffNote = t.modelType === 'exponential'
+          ? `När ${mSpan(t.varChar || 'x')} ökar med 1 steg är differensen mellan ${mSpan('y')}-värdena <strong>inte konstant</strong> (förändringen sker med en konstant förändringsfaktor ${mSpan('a')}). Välj <strong>Exponentiellt</strong>.`
+          : `När ${mSpan(t.varChar || 'x')} ökar med 1 steg är differensen mellan ${mSpan('y')}-värdena <strong>konstant</strong> (samma ökning eller minskning varje steg). Välj <strong>Linjärt</strong>.`;
+        state.feedback = { type: 'error', html: `<strong>Inte riktigt.</strong> ${diffNote}` };
+        renderWorkspace();
+      }
+    }
+
+    function checkPhase2Step2a() {
+      const t = state.task;
+      const v1 = evaluateMathString(document.getElementById('p2Param1')?.value);
+      if (v1 === null || Number.isNaN(v1)) {
+        state.feedback = { type: 'error', html: 'Skriv ett tal i rutan innan du kontrollerar.' };
+        renderWorkspace();
+        return;
+      }
+      if (Math.abs(v1 - t.param1.value) < 1e-4) {
+        state.guidedParam1Val = v1;
+        state.guidedStep = '2b';
+        state.feedback = null;
+        renderWorkspace();
+        setTimeout(() => document.getElementById('p2Param2')?.focus(), 20);
+      } else {
+        state.feedback = {
+          type: 'error',
+          html: `Kontrollera startvärdet (<strong>${t.param1.label}</strong>). Titta på värdet när variabeln är ${mSpan('0')}.`
+        };
+        renderWorkspace();
+      }
+    }
+
+    function checkPhase2Step2b() {
+      const t = state.task;
+      const v2 = evaluateMathString(document.getElementById('p2Param2')?.value);
+      if (v2 === null || Number.isNaN(v2)) {
+        state.feedback = { type: 'error', html: 'Skriv ett tal i rutan innan du kontrollerar.' };
+        renderWorkspace();
+        return;
+      }
+      if (Math.abs(v2 - t.param2.value) < 1e-4) {
+        state.guidedParam2Val = v2;
+        state.guidedStep = 3;
+        state.feedback = null;
+        renderWorkspace();
+      } else {
+        let extra = '';
+        if (t.modelType === 'exponential' && t.pct && (Math.abs(v2 - t.pct) < 1e-4 || Math.abs(v2 - t.pct / 100) < 1e-4)) {
+          extra = ` Du skrev procentsatsen i stället för förändringsfaktorn! Utgå från ${mSpan('100 % = 1')} och ta ${t.dir === 'increase' ? mSpan(`1 + ${t.pct}/100`) : mSpan(`1 − ${t.pct}/100`)}.`;
+        }
+        state.feedback = {
+          type: 'error',
+          html: `Kontrollera värdet (<strong>${t.param2.label}</strong>).${extra}`
+        };
+        renderWorkspace();
+      }
+    }
+
+    function checkPhase2Answer() {
+      validateFormulaOrNumericSubmission(false);
+    }
+
+    // =========================================================
+    // 12. PHASE 3: DIREKT WORKSPACE & ADAPTIVE NUDGE
+    // =========================================================
+    function renderPhase3Workspace() {
+      const t = state.task;
+      const isFormulaModelTask = Boolean(t.partB);
+      const isPartB = isFormulaModelTask && state.subPart === 'b';
+      const activeLabel = isPartB ? t.partB.inputLabel : t.inputLabel;
+      const activeUnrounded = isPartB ? t.partB.unroundedVal : t.unroundedVal;
+      const activeDecimals = isPartB ? t.partB.requiredDecimals : t.requiredDecimals;
+
+      const showNudge = !state.phase3NudgeDismissed && (state.phase3ConsecutiveErrors >= 2 || state.phase3TotalErrors >= 3);
+      const nudgeHtml = showNudge ? `
+        <div class="rounded-xl p-2.5 text-xs flex flex-wrap items-center justify-between gap-2 animate-in"
+             style="background-color: var(--accent-amber-bg); border: 1.5px solid var(--accent-amber);">
+          <div>
+            <strong>💡 Känns det klurigt?</strong> Testa <strong>2. Guidad</strong> för att bryta ner uppgifterna steg för steg — dina framsteg sparas!
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="switchPhase(2)"
+                    class="px-3 py-1 rounded-lg text-xs font-bold text-white bg-amber-600 hover:bg-amber-500">
+              Byt till 2. Guidad →
+            </button>
+            <button type="button" onclick="state.phase3NudgeDismissed = true; renderWorkspace();"
+                    class="px-2 py-1 rounded-lg text-xs hover:underline" style="color: var(--text-muted);">
+              Stäng
+            </button>
+          </div>
+        </div>
+      ` : '';
+
+      return `
+        <div class="space-y-3 animate-in">
+          ${renderActivePhaseHeader(t, 3)}
+          ${nudgeHtml}
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+            <div class="space-y-2.5">
+              <div class="text-sm leading-relaxed font-medium">${t.prompt}</div>
+              ${renderPhase2Stimulus(t)}
+            </div>
+
+            <div class="space-y-2.5">
+              ${isPartB ? `
+                <div class="rounded-xl p-2.5 elevated-card text-xs sm:text-sm flex items-center justify-between" style="border-color: var(--accent-emerald);">
+                  <span><strong>a)</strong> Formel godkänd: <span class="mono font-bold">${t.expectedHtml}</span></span>
+                  <span style="color: var(--accent-emerald);">✓</span>
+                </div>
+                <p class="text-xs sm:text-sm font-medium">${t.partB.prompt}</p>
+              ` : ''}
+
+              ${state.showRoundingHelpOnError ? renderInlineRoundingBox(activeUnrounded, activeDecimals) : ''}
+
+              ${renderMathEditorBlock(activeLabel, state.taskSolved || state.awaitingInterpretation, t.fnName || 'f', t.varChar || 'x')}
+
+              ${!state.taskSolved && !state.awaitingInterpretation ? `
+                <div class="flex justify-end">
+                  <button type="button" onclick="checkPhase3Answer()"
+                          class="px-5 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-sky-600 hover:bg-sky-500">
+                    Kontrollera svar
+                  </button>
+                </div>
+              ` : ''}
+
+              ${renderInterpretationCard(t)}
+              ${renderFeedbackBanner()}
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2.5 mt-3 border-t flex justify-end" style="border-color: var(--border-subtle);">
+          ${state.taskSolved ? `
+            <button type="button" onclick="loadNewTask(); renderWorkspace();"
+                    class="px-5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-sky-600 hover:bg-sky-500 transition">
+              Nästa uppgift →
+            </button>
+          ` : `<span class="text-xs" style="color: var(--text-muted);">Skriv hela svaret (t.ex. ${mSpan(t.expectedHtml ? t.expectedHtml.replace(/<[^>]+>/g, '^x') : (t.exampleNotation || 'f(x) = ...'))}) och tryck Enter.</span>`}
+        </div>
+      `;
+    }
+
+    function recordPhase3Error() {
+      if (state.currentPhase === 3) {
+        state.phase3ConsecutiveErrors += 1;
+        state.phase3TotalErrors += 1;
+      }
+    }
+
+    function checkPhase3Answer() {
+      validateFormulaOrNumericSubmission(true);
+    }
+
+    // =========================================================
+    // 13. SHARED FORMULA & FULL-NOTATION VALIDATOR (PHASES 2 & 3)
+    // =========================================================
+    function validateFormulaOrNumericSubmission(trackPhase3Errors) {
+      const t = state.task;
+      const norm = getEditorNormalizedString('mathEditor');
+      if (!norm) {
+        state.feedback = { type: 'error', html: 'Skriv ett svar i rutan innan du kontrollerar.' };
+        renderWorkspace();
+        return;
+      }
+
+      const isFormulaModelTask = Boolean(t.partB);
+
+      // Case A: Writing a formula (part 'a' of Text or Table tasks)
+      if (isFormulaModelTask && state.subPart === 'a') {
+        const fnLow = (t.fnName || 'f').toLowerCase();
+        const varLow = (t.varChar || 'x').toLowerCase();
+        const normLow = norm.toLowerCase();
+        const eqIdx = normLow.indexOf('=');
+
+        if (eqIdx === -1) {
+          if (trackPhase3Errors) recordPhase3Error();
+          state.feedback = {
+            type: 'error',
+            html: `Skriv hela formeln med likhetstecken, t.ex. ${mSpan(`${t.fnName}(${t.varChar}) = ...`)}`
+          };
+          renderWorkspace();
+          return;
+        }
+
+        const lhs = normLow.slice(0, eqIdx);
+        const validLhs = [`${fnLow}(${varLow})`, 'y', fnLow];
+        if (!validLhs.includes(lhs)) {
+          if (trackPhase3Errors) recordPhase3Error();
+          state.feedback = {
+            type: 'error',
+            html: `Kontrollera vänsterledet. Skriv t.ex. ${mSpan(`${t.fnName}(${t.varChar}) = ...`)}`
+          };
+          renderWorkspace();
+          return;
+        }
+        const rhs = normLow.slice(eqIdx + 1);
+
+        if (t.modelType === 'linear') {
+          const res = evaluateLinearRhsVar(rhs, t.varChar, t.k, t.m);
+          if (res.valid) {
+            state.partADone = true;
+            state.subPart = 'b';
+            state.editorHtml = '';
+            state.isSuperscriptMode = false;
+            state.feedback = {
+              type: 'success',
+              html: `<strong>Rätt formel!</strong> ${mSpan(t.expectedHtml)}. Nu går vi vidare till <strong>b)</strong>.`
+            };
+            renderWorkspace();
+            return;
+          }
+          if (trackPhase3Errors) recordPhase3Error();
+          let msg = 'Kontrollera ditt uttryck. ';
+          if (res.reason === 'exp_instead_of_linear') {
+            msg += `Här ökar eller minskar ${mSpan('y')} med en <strong>konstant differens</strong> för varje steg i ${mSpan(t.varChar)} — då är funktionen <strong>linjär</strong> (${mSpan('kx + m')}), inte exponentiell.`;
+          } else if (res.reason === 'swapped_k_m') {
+            msg += `Du verkar ha förväxlat startvärdet ${mSpan('m')} och lutningen ${mSpan('k')}. Startvärdet är värdet då ${mSpan(`${t.varChar} = 0`)}.`;
+          } else if (res.reason === 'unsimplified') {
+            msg += `Förenkla uttrycket till formen ${mSpan('kx + m')}.`;
+          } else {
+            msg += `Kontrollera startvärdet ${mSpan('m')} (då ${mSpan(`${t.varChar} = 0`)}) och den konstanta förändringen ${mSpan('k')} per steg.`;
+          }
+          state.feedback = { type: 'error', html: msg };
+          renderWorkspace();
+          return;
+        } else {
+          const res = evaluateExponentialRhsVar(rhs, t.varChar, t.c, t.a);
+          if (res.valid) {
+            state.partADone = true;
+            state.subPart = 'b';
+            state.editorHtml = '';
+            state.isSuperscriptMode = false;
+            state.feedback = {
+              type: 'success',
+              html: `<strong>Rätt formel!</strong> ${mSpan(t.expectedHtml)}. Nu går vi vidare till <strong>b)</strong>.`
+            };
+            renderWorkspace();
+            return;
+          }
+          if (trackPhase3Errors) recordPhase3Error();
+          let msg = 'Kontrollera ditt uttryck. ';
+          if (res.reason === 'linear_instead_of_exp') {
+            msg += `Differensen mellan ${mSpan('y')}-värdena är <strong>inte konstant</strong> — i stället multipliceras värdet med samma förändringsfaktor i varje steg. Då är sambandet <strong>exponentiellt</strong> (${mSpan(`C · a<sup>${t.varChar}</sup>`)}).`;
+          } else if (res.reason === 'percent_not_ff') {
+            msg += `Du använde procentsatsen i stället för <strong>förändringsfaktorn ${mSpan('a')}</strong>! Utgå från ${mSpan('100 % = 1')} och använd ${t.dir === 'increase' ? mSpan(`1 + ${t.pct}/100 = ${fmtNum(t.a)}`) : mSpan(`1 − ${t.pct}/100 = ${fmtNum(t.a)}`)}.`;
+          } else if (res.reason === 'swapped_c_a') {
+            msg += `Du har bytt plats på startvärdet ${mSpan('C')} och förändringsfaktorn ${mSpan('a')}.`;
+          } else if (res.reason === 'missing_var_in_exp') {
+            msg += `Variabeln ${mSpan(t.varChar)} ska stå i <strong>exponent</strong> (tryck på <kbd class="px-1 rounded elevated-card mono">^</kbd> eller knappen <span class="mono font-bold">^</span>).`;
+          } else {
+            msg += `Kontrollera startvärdet ${mSpan('C')} (då ${mSpan(`${t.varChar} = 0`)}) och förändringsfaktorn ${mSpan('a')}.`;
+          }
+          state.feedback = { type: 'error', html: msg };
+          renderWorkspace();
+          return;
+        }
+      }
+
+      // Case B: Full notation required (e.g. K(8) = 260 or x = 6)
+      const targetObj = (isFormulaModelTask && state.subPart === 'b') ? t.partB : t;
+      const mode = targetObj.answerMode || 'eval_y';
+      const parsed = parseNotationAnswer(
+        norm.toLowerCase(),
+        (t.fnName || 'f').toLowerCase(),
+        (t.varChar || 'x').toLowerCase(),
+        targetObj.evalArg,
+        mode,
+        targetObj.unitAliases || []
+      );
+
+      if (!parsed) {
+        if (trackPhase3Errors) recordPhase3Error();
+        state.feedback = {
+          type: 'error',
+          html: `Skriv hela svaret med likhetstecken, t.ex. ${mSpan(targetObj.exampleNotation)}.`
+        };
+        renderWorkspace();
+        return;
+      }
+
+      const expected = targetObj.exactVal;
+      const unrounded = targetObj.unroundedVal;
+      const tol = Math.max(1e-3, Math.abs(expected) * 1e-4);
+
+      if (Math.abs(parsed.num - expected) <= tol) {
+        if (!parsed.hadProperNotation) {
+          const exampleStr = mode === 'solve_x'
+            ? `${t.varChar || 'x'} = ${fmtNum(expected)}`
+            : `${t.fnName || 'f'}(${targetObj.evalArg}) = ${fmtNum(expected)}`;
+          state.feedback = {
+            type: 'warning',
+            html: parsed.wrongPrefix
+              ? `Rätt talvärde, men kontrollera vänsterledet. Skriv svaret som ${mSpan(exampleStr)}.`
+              : `Rätt talvärde, men skriv hela svaret med ${mode === 'solve_x' ? 'variabel' : 'funktionsnotering'}, t.ex. ${mSpan(exampleStr)}.`
+          };
+          renderWorkspace();
+          return;
+        }
+
+        state.showRoundingHelpOnError = false;
+        state.feedback = { type: 'success', html: `<strong>Rätt!</strong> ${targetObj.explain}` };
+        if (t.interpretationQuestion && !state.interpretationDone) {
+          state.awaitingInterpretation = true;
+        } else {
+          markCurrentTaskSolved();
+        }
+        renderWorkspace();
+        return;
+      }
+
+      // Check for rounding error
+      if (typeof unrounded === 'number' && Math.abs(parsed.num - unrounded) <= Math.max(1.5, Math.abs(unrounded) * 0.015)) {
+        if (trackPhase3Errors) recordPhase3Error();
+        state.showRoundingHelpOnError = true;
+        state.feedback = {
+          type: 'warning',
+          html: `<strong>Nästan rätt — kontrollera avrundningen!</strong> Ditt tal ligger mycket nära det exakta värdet, men det är inte avrundat enligt instruktionen. Se avrundningsstödet ovan.`
+        };
+        renderWorkspace();
+        return;
+      }
+
+      if (trackPhase3Errors) recordPhase3Error();
+      state.feedback = {
+        type: 'error',
+        html: `Inte riktigt rätt värde. Kontrollera beräkningen i miniräknaren eller avläsningen i grafen och försök igen.`
+      };
+      renderWorkspace();
+    }
+
+    function selectInterpretation(idx) {
+      const t = state.task;
+      if (!t || state.interpretationDone) return;
+      state.interpretationSelectedIdx = idx;
+      if (idx === t.correctInterpretationIdx) {
+        state.interpretationDone = true;
+        state.feedback = { type: 'success', html: `<strong>Helt rätt tolkning!</strong> Uppgiften är klar.` };
+        markCurrentTaskSolved();
+      } else {
+        state.feedback = { type: 'error', html: `Inte riktigt — läs alternativen noga och försök igen.` };
+      }
+      renderWorkspace();
+    }
+
+    // =========================================================
+    // 14. PHASE 4: UTMANING WORKSPACE & LOGIC
+    // =========================================================
+    function renderPhase4Workspace() {
+      const t = state.task;
+
+      const findAGuideBlock = t.hasFindAGuide ? `
+        <div class="rounded-xl elevated-card overflow-hidden" style="border-color: var(--accent-primary-border);">
+          <button type="button" onclick="state.showFindAGuide = !state.showFindAGuide; renderWorkspace();"
+                  class="w-full px-3 py-2 text-left text-xs font-bold flex items-center justify-between hover:opacity-90"
+                  style="color: var(--accent-primary);">
+            <span>🔍 Steg-för-steg: Hur beräknar man förändringsfaktorn a? (2 metoder)</span>
+            <span>${state.showFindAGuide ? '▲ Dölj' : '▼ Visa'}</span>
+          </button>
+          ${state.showFindAGuide ? `<div class="p-3 pt-1 border-t animate-in" style="border-color: var(--border-subtle);">${t.findAGuideHtml}</div>` : ''}
+        </div>
+      ` : '';
+
+      const hintsHtml = (t.hints && state.hintLevel > 0) ? `
+        <div class="space-y-1.5 animate-in">
+          ${t.hints.slice(0, state.hintLevel).map(h => `
+            <div class="rounded-xl p-2.5 text-xs"
+                 style="background: var(--accent-amber-bg); border: 1px solid var(--accent-amber); color: var(--text-primary);">
+              💡 ${h}
+            </div>
+          `).join('')}
+        </div>
+      ` : '';
+
+      let leftColHtml = `<div class="text-sm leading-relaxed font-medium">${t.prompt}</div>`;
+      if (t.challengeType === 'reverse_graph' || t.challengeType === 'intersection') {
+        leftColHtml += renderCoordinateGraph(t);
+      } else if (t.challengeType === 'table_gaps') {
+        leftColHtml += `
+          <div class="overflow-x-auto rounded-xl elevated-card p-3">
+            <table class="w-full text-center border-collapse mono text-xs sm:text-sm">
+              <tbody>
+                <tr class="border-b" style="border-color: var(--border-subtle);">
+                  <th class="py-1.5 px-3 text-left font-bold" style="color: var(--text-muted);">x</th>
+                  <td class="py-1.5 px-3 font-bold">0</td>
+                  <td class="py-1.5 px-3 font-bold">1</td>
+                  <td class="py-1.5 px-3 font-bold">2</td>
+                  <td class="py-1.5 px-3 font-bold">3</td>
+                </tr>
+                <tr>
+                  <th class="py-1.5 px-3 text-left font-bold" style="color: var(--accent-primary);">f(x)</th>
+                  <td class="py-1.5 px-3 font-bold">${fmtNum(t.ys[0])}</td>
+                  <td class="py-1.5 px-2">
+                    <input id="gap1Input" type="text" value="${escapeHtmlAttr(state.gap1Val)}"
+                           oninput="state.gap1Val = this.value"
+                           ${state.taskSolved ? 'disabled' : ''}
+                           class="math-input w-24 px-2 py-1 rounded-lg text-center text-sm font-bold" />
+                  </td>
+                  <td class="py-1.5 px-3 font-bold">${fmtNum(t.ys[2])}</td>
+                  <td class="py-1.5 px-2">
+                    <input id="gap3Input" type="text" value="${escapeHtmlAttr(state.gap3Val)}"
+                           oninput="state.gap3Val = this.value"
+                           ${state.taskSolved ? 'disabled' : ''}
+                           class="math-input w-24 px-2 py-1 rounded-lg text-center text-sm font-bold" />
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      let rightColControls = '';
+      if (t.challengeType === 'reverse_graph') {
+        const isPartB = state.subPart === 'b';
+        rightColControls = `
+          ${isPartB ? `
+            <div class="rounded-xl p-2.5 elevated-card text-xs sm:text-sm flex items-center justify-between" style="border-color: var(--accent-emerald);">
+              <span><strong>a)</strong> Formel godkänd: <span class="mono font-bold">${t.expectedHtml}</span></span>
+              <span style="color: var(--accent-emerald);">✓</span>
+            </div>
+            <p class="text-xs sm:text-sm font-medium">${t.partB.prompt}</p>
+          ` : ''}
+          ${renderMathEditorBlock(
+            isPartB ? t.partB.inputLabel : t.inputLabel,
+            state.taskSolved,
+            'f', 'x'
+          )}
+        `;
+      } else if (t.challengeType === 'table_gaps') {
+        rightColControls = renderMathEditorBlock(t.inputLabel, state.taskSolved, 'f', 'x');
+      } else {
+        rightColControls = `
+          ${renderMathEditorBlock(t.inputLabel, state.taskSolved, 'f', 'x')}
+          <div class="space-y-1.5 pt-1">
+            <div class="text-xs sm:text-sm font-semibold">${t.choiceQuestion}</div>
+            ${t.choiceOptions.map(opt => {
+              const selected = state.binaryChoiceSelected === opt.id;
+              return `
+                <button type="button"
+                        ${state.taskSolved ? 'disabled' : ''}
+                        onclick="state.binaryChoiceSelected = '${opt.id}'; renderWorkspace();"
+                        class="w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm btn-neutral ${selected ? 'btn-neutral-selected' : ''}">
+                  ${opt.label}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="space-y-3 animate-in">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b" style="border-color: var(--border-subtle);">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full text-white bg-sky-600">
+                4. Utmaning
+              </span>
+              <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-lg"
+                    style="background: var(--accent-amber-bg); color: var(--accent-amber);">
+                ${t.badge}
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              ${(t.hints && state.hintLevel < t.hints.length && !state.taskSolved) ? `
+                <button type="button" onclick="state.hintLevel += 1; renderWorkspace();"
+                        class="px-2.5 py-0.5 rounded-lg text-xs font-bold elevated-card hover:opacity-85"
+                        style="color: var(--accent-amber); border-color: var(--accent-amber);">
+                  💡 Ledtråd (${state.hintLevel}/${t.hints.length})
+                </button>
+              ` : ''}
+              <span class="mono text-xs font-semibold px-2 py-0.5 rounded elevated-card" style="color: var(--text-secondary);">
+                Uppgift ${Math.min(state.progress[4] + (state.taskSolved ? 0 : 1), 4)} av 4
+              </span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+            <div class="space-y-2.5">
+              ${leftColHtml}
+            </div>
+
+            <div class="space-y-2.5">
+              ${findAGuideBlock}
+              ${hintsHtml}
+              ${rightColControls}
+
+              ${!state.taskSolved ? `
+                <div class="flex justify-end">
+                  <button type="button" onclick="checkPhase4Answer()"
+                          class="px-5 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-sky-600 hover:bg-sky-500">
+                    Kontrollera svar
+                  </button>
+                </div>
+              ` : ''}
+
+              ${renderFeedbackBanner()}
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2.5 mt-3 border-t flex justify-end" style="border-color: var(--border-subtle);">
+          ${state.taskSolved ? `
+            <button type="button" onclick="loadNewTask(); renderWorkspace();"
+                    class="px-5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-sky-600 hover:bg-sky-500 transition">
+              Nästa utmaning →
+            </button>
+          ` : `<span class="text-xs" style="color: var(--text-muted);">C/A-nivå · Använd gärna miniräknaren och steg-för-steg-guiden.</span>`}
+        </div>
+      `;
+    }
+
+    function checkPhase4Answer() {
+      const t = state.task;
+      const norm = getEditorNormalizedString('mathEditor');
+
+      if (t.challengeType === 'reverse_graph') {
+        if (state.subPart === 'a') {
+          if (!norm) {
+            state.feedback = { type: 'error', html: 'Skriv formeln i svarsrutan först.' };
+            renderWorkspace();
+            return;
+          }
+          const normLow = norm.toLowerCase();
+          const eqIdx = normLow.indexOf('=');
+          if (eqIdx === -1) {
+            state.feedback = { type: 'error', html: `Skriv hela formeln med likhetstecken, t.ex. ${mSpan('f(x) = ...')}` };
+            renderWorkspace();
+            return;
+          }
+          const rhs = normLow.slice(eqIdx + 1);
+          const res = evaluateExponentialRhsVar(rhs, 'x', t.c, t.a);
+          if (res.valid) {
+            state.partADone = true;
+            state.subPart = 'b';
+            state.editorHtml = '';
+            state.isSuperscriptMode = false;
+            state.feedback = { type: 'success', html: `<strong>Rätt formel!</strong> ${mSpan(t.expectedHtml)}. Beräkna nu ${mSpan('f(3)')} i <strong>b)</strong>.` };
+            renderWorkspace();
+            return;
+          }
+          let msg = 'Inte riktigt rätt formel. ';
+          if (res.reason === 'forgot_sqrt_step2') {
+            msg += `Du använde ${mSpan('a<sup>2</sup>')} som förändringsfaktor! Över 2 steg från ${mSpan('x = 0')} till ${mSpan('x = 2')} måste du dra roten ur: ${mSpan(`a = √(${fmtNum(t.c * t.a * t.a)} / ${fmtNum(t.c)}) = ${fmtNum(t.a)}`)}.`;
+          } else if (res.reason === 'linear_instead_of_exp') {
+            msg += `Differensen mellan ${mSpan('y')}-värdena är <strong>inte konstant</strong>, utan växer/minskar med en konstant förändringsfaktor ${mSpan('a')}. Använd ${mSpan('f(x) = C · a<sup>x</sup>')}.`;
+          } else {
+            msg += `Öppna <strong>🔍 Steg-för-steg: Hur beräknar man a?</strong> ovan för att se hur du hittar ${mSpan('a')}.`;
+          }
+          state.feedback = { type: 'error', html: msg };
+          renderWorkspace();
+          return;
+        } else {
+          const parsed = parseNotationAnswer(norm.toLowerCase(), 'f', 'x', 3, 'eval_y', []);
+          if (parsed && Math.abs(parsed.num - t.partB.exactVal) < 1e-2) {
+            if (!parsed.hadProperNotation) {
+              state.feedback = { type: 'warning', html: `Rätt talvärde, men skriv hela svaret som ${mSpan(`f(3) = ${fmtNum(t.partB.exactVal)}`)}.` };
+              renderWorkspace();
+              return;
+            }
+            state.feedback = { type: 'success', html: `<strong>Utmärkt!</strong> ${t.partB.explain}` };
+            markCurrentTaskSolved();
+          } else {
+            state.feedback = { type: 'error', html: `Kontrollera beräkningen ${mSpan(`${fmtNum(t.c)} · ${fmtNum(t.a)}<sup>3</sup>`)} och skriv ${mSpan('f(3) = ...')}` };
+          }
+          renderWorkspace();
+          return;
+        }
+      }
+
+      if (t.challengeType === 'table_gaps') {
+        const g1 = evaluateMathString(state.gap1Val);
+        const g3 = evaluateMathString(state.gap3Val);
+        if (g1 === null || Number.isNaN(g1) || g3 === null || Number.isNaN(g3)) {
+          state.feedback = { type: 'error', html: `Fyll i båda luckorna i tabellen (${mSpan('f(1)')} och ${mSpan('f(3)')}) med tal.` };
+          renderWorkspace();
+          return;
+        }
+        const ok1 = Math.abs(g1 - t.ys[1]) < 1e-2;
+        const ok3 = Math.abs(g3 - t.ys[3]) < 1e-2;
+        if (!ok1 || !ok3) {
+          const linearMid = (t.ys[0] + t.ys[2]) / 2;
+          const linTrap = Math.abs(g1 - linearMid) < 1e-2;
+          state.feedback = {
+            type: 'error',
+            html: linTrap
+              ? `Du tog medelvärdet som om differensen mellan ${mSpan('y')}-värdena vore konstant (linjärt)! Här är funktionen <strong>exponentiell</strong>: hitta förändringsfaktorn ${mSpan('a')} först via ${mSpan(`a = √(${fmtNum(t.ys[2])} / ${fmtNum(t.ys[0])}) = ${fmtNum(t.a)}`)}.`
+              : `Kontrollera värdena i tabellen. Multiplicera med förändringsfaktorn ${mSpan(`a = ${fmtNum(t.a)}`)} för varje steg åt höger.`
+          };
+          renderWorkspace();
+          return;
+        }
+
+        if (!norm) {
+          state.feedback = { type: 'error', html: `Tabellen stämmer! Skriv nu även formeln ${mSpan('f(x) = C · a<sup>x</sup>')} i rutan.` };
+          renderWorkspace();
+          return;
+        }
+        const normLow = norm.toLowerCase();
+        const eqIdx = normLow.indexOf('=');
+        if (eqIdx === -1) {
+          state.feedback = { type: 'error', html: `Skriv hela formeln som ${mSpan('f(x) = C · a<sup>x</sup>')}.` };
+          renderWorkspace();
+          return;
+        }
+        const rhs = normLow.slice(eqIdx + 1);
+        const res = evaluateExponentialRhsVar(rhs, 'x', t.c, t.a);
+        if (res.valid) {
+          state.feedback = { type: 'success', html: `<strong>Full pott!</strong> Tabellen är komplett (${mSpan(`f(1) = ${fmtNum(t.ys[1])}`)}, ${mSpan(`f(3) = ${fmtNum(t.ys[3])}`)}) och formeln är ${mSpan(t.expectedHtml)}.` };
+          markCurrentTaskSolved();
+        } else {
+          state.feedback = { type: 'error', html: `Tabellen är rätt, men kontrollera formeln ${mSpan('f(x) = C · a<sup>x</sup>')} (startvärde ${mSpan(`C = ${fmtNum(t.c)}`)}, förändringsfaktor ${mSpan(`a = ${fmtNum(t.a)}`)}).` };
+        }
+        renderWorkspace();
+        return;
+      }
+
+      if (t.challengeType === 'intersection') {
+        const parsed = parseNotationAnswer(norm.toLowerCase(), 'f', 'x', '', 'solve_x', []);
+        if (!parsed || Math.abs(parsed.num - t.exactVal) > 1e-2) {
+          state.feedback = { type: 'error', html: `Kontrollera skärningspunkten i grafen och skriv ${mSpan('x = ...')}` };
+          renderWorkspace();
+          return;
+        }
+        if (!parsed.hadProperNotation) {
+          state.feedback = { type: 'warning', html: `Rätt talvärde, men skriv hela svaret som ${mSpan(`x = ${t.exactVal}`)}.` };
+          renderWorkspace();
+          return;
+        }
+      } else {
+        // Challenge 4: percentage_trap
+        const parsed = parseNotationAnswer(norm.toLowerCase(), 'f', 'x', '', 'eval_y', t.unitAliases || []);
+        if (!parsed || Math.abs(parsed.num - t.exactVal) > 1e-2) {
+          state.feedback = { type: 'error', html: 'Kontrollera det beräknade värdet i rutan.' };
+          renderWorkspace();
+          return;
+        }
+      }
+
+      if (!state.binaryChoiceSelected) {
+        state.feedback = { type: 'warning', html: 'Talvärdet är rätt! Välj även ett av svarsalternativen under frågan.' };
+        renderWorkspace();
+        return;
+      }
+      if (state.binaryChoiceSelected !== t.correctChoiceId) {
+        state.feedback = { type: 'error', html: 'Talvärdet är rätt, men kontrollera ditt val på följdfrågan nedan.' };
+        renderWorkspace();
+        return;
+      }
+
+      state.feedback = { type: 'success', html: `<strong>Rätt på båda delarna!</strong> ${t.explain}` };
+      markCurrentTaskSolved();
+      renderWorkspace();
+    }
+
+    // =========================================================
+    // 15. KEYBOARD SHORTCUTS & BOOTSTRAP
+    // =========================================================
+    document.addEventListener('keydown', (e) => {
+      if (e.shiftKey && (e.key === 'L' || e.key === 'l')) {
+        e.preventDefault();
+        state.unlockedPhases = { 1: true, 2: true, 3: true, 4: true };
+        renderPhaseTabs();
+        return;
+      }
+      if (e.shiftKey && (e.key === 'F' || e.key === 'f')) {
+        e.preventDefault();
+        loadNewTask();
+        renderWorkspace();
+        return;
+      }
+
+      if (state.currentPhase === 1 && document.activeElement?.tagName !== 'INPUT') {
+        if (!state.phase1Answered) {
+          if (e.key === '1' || e.key === 'l' || e.key === 'L') {
+            e.preventDefault();
+            answerPhase1('linear');
+          } else if (e.key === '2' || e.key === 'e' || e.key === 'E') {
+            e.preventDefault();
+            answerPhase1('exponential');
+          }
+        } else if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          loadNewTask();
+          renderWorkspace();
+        }
+      }
+    });
+
+    window.onload = function () {
+      updatePosDemo(posDemoState.rawStr);
+      loadNewTask();
+      renderPhaseTabs();
+      renderWorkspace();
+    };
+  </script>
+</body>
+</html>
